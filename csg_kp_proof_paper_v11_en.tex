@@ -1,0 +1,841 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\geometry{margin=1.8cm}
+\usepackage{setspace}
+\setstretch{1.05}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{postulate}{Postulate}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\ag}{a_\gamma}
+\newcommand{\CQ}{C_Q}
+\newcommand{\Ok}{\Omega_K}
+\newcommand{\OL}{\Omega_\Lambda}
+\newcommand{\Om}{\Omega_m}
+\newcommand{\Mpl}{M_{\mathrm{Pl}}}
+\newcommand{\zero}{\zeta(0)}
+\newcommand{\Riem}{\mathrm{Riem}}
+\newcommand{\Ric}{\mathrm{Ric}}
+
+\title{\textbf{A Parameter-Free Curvature--Dark-Energy Ratio\\
+from the Photon Conformal Anomaly}\\[2mm]
+\large Cosmological fractions and the vacuum scale on the four-sphere reduced to
+$\{\ag,\chi,\omega\}$, resting on a single Euclidean--Lorentzian dictionary}
+\author{Lukas R\"ohl}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent On the Euclidean four-sphere the gauge-fixed Maxwell heat kernel computes three numbers:
+the photon type-A conformal anomaly $\ag=31/180$, the Euler number $\chi=2$, and --- through the
+horizon two-sphere $\omega=4\pi$ --- the $Q$-curvature charge $\CQ=4\pi^2\chi=8\pi^2$. From these the
+work proves a parameter-free ratio $R_E:=\ag/\CQ=31/1440\pi^2$, a quotient of two conformal charges
+($\zeta_{\rm Maxwell}(0)=\zeta_{\Delta_1}(0)-2\zeta_{\Delta_0}(0)=-31/45=-2\chi\ag$). A scale-invariance
+lemma fixes the organising boundary: $\zeta(0)$ determines only dimensionless data (\emph{Form}), never
+an absolute scale (\emph{Size}). On the Form side, a single Euclidean--Lorentzian dictionary --- the only
+physics premise, in two facets (the integrated anomaly is the dark-energy fraction $\OL=2\chi\ag$; the
+charge ratio is $R_E=|\Ok|/\OL$) --- gives $\OL\approx0.689$, $|\Ok|=2\chi\ag^2/\CQ\approx1.5\times10^{-3}$ (sign undetermined),
+$w=-1$. The absolute scale $\Lambda L_{\rm P}^2=(2\chi)^3e^{-3\CQ(6\chi\ag)^{1/4}}\approx2.9\times10^{-122}$
+is offered as a proposal: $\ag$ enters the exponent with leverage $\approx-71$, and the $\ag$-free node
+$I_c=\omega=4\pi$ meets the data to $1.5\times10^{-4}$, but the $122$ orders are an imported holographic
+mode-count which a direct $S^4$ determinant ($\zeta'(0)=O(1)$) confirms the geometry does not itself
+produce. The work makes no claim to derive the scale: by the lemma it cannot follow from scale-invariant
+data, and --- as in every framework reading a scale from a spectrum, the spectral action of
+noncommutative geometry included --- it is fixed by an added input; the aim is only to make that one
+input minimal, parameter-free, and falsifiable. Two predictions are falsifiable:
+$|\Ok|\approx1.5\times10^{-3}$ (sign undetermined, conditional on the cap branch) and $w=-1$. An accompanying script
+computes $\ag$ from the heat kernel with no hard-coded value; each claim is tiered (derived, premised,
+proposed, or predicted) in \S\ref{sec:status}.
+\end{abstract}
+
+\section{Reader's guide}\label{sec:guide}
+At first reading the object is purely mathematical: two spectral invariants of the four-sphere --- the
+type-A conformal anomaly $\ag$ of the Maxwell operator and the $Q$-curvature charge $\CQ$ --- and their
+ratio, all computed from heat-kernel data by theorems. The paper has four movements: \textbf{(I)} the
+mathematics --- a scale-invariance lemma and the theorems for $\ag$, the geometry, and the ratio $R_E$;
+\textbf{(II)} the single physical premise, one Euclidean--Lorentzian dictionary, and its dimensionless
+consequences; \textbf{(III)} the absolute magnitude as a proposal, and the falsifiable predictions;
+\textbf{(IV)} status, context, and a wider pattern. The organising fact, proved first
+(Theorem~\ref{thm:scale}), is a boundary: $\zeta(0)$ fixes only dimensionless data (\emph{Form}); no
+absolute scale (\emph{Size}) can be a $\zeta(0)$-theorem. A reader who ignores the one physical premise
+still has a self-contained $S^4$ theorem; no physics is assumed, and every physical notion is introduced
+through its mathematical definition. Each step is tagged \textbf{D} (derived, theorem), \textbf{P}
+(premise), \textbf{M} (the magnitude proposal) or \textbf{E} (empirical), kept strictly separate; the
+whole chain reads on one page.
+\begin{enumerate}[leftmargin=2.4em,itemsep=1pt]
+\item[\textbf{D}] \emph{One number.} The gauge-fixed Maxwell heat kernel on $S^4$ gives
+$\zeta_{\rm Maxwell}(0)=\zeta_{\Delta_1}(0)-2\zeta_{\Delta_0}(0)=-31/45$, so
+$\ag=-\tfrac14\zeta_{\rm Maxwell}(0)=31/180$ (the textbook photon type-A $62/360$) (\S\ref{sec:agamma}).
+\item[\textbf{D}] \emph{The geometry.} The same data give $\chi=2$ and $\int_{S^4}E_4=64\pi^2$, and
+--- with the horizon two-sphere $\omega:=4\pi$ --- the $Q$-curvature charge
+$\CQ=4\pi^2\chi=\tfrac12\omega^2=8\pi^2$. Every geometric factor is a power of $\omega$
+($\CQ=2\pi N$, $\int E_4=4\omega^2$, $2\chi=\int E_4/16\pi^2=4$, $N=\omega$); only $\ag$ carries
+field content (\S\ref{sec:ratio}).
+\item[\textbf{D}] \emph{The ratio (theorem).} $R_E:=\ag/\CQ=31/1440\pi^2\approx2.18\times10^{-3}$, a
+quotient of two conformal charges (\S\ref{sec:ratio}).
+\item[\textbf{P}] \emph{The dictionary (the single premise).} One no-boundary/emergent-gravity
+dictionary identifies these conformal invariants with present-epoch Friedmann observables: the
+integrated anomaly is the dark-energy fraction, $\OL=|\zeta_{\rm Maxwell}(0)|=2\chi\ag$ (carrier),
+and the charge ratio is the curvature-to-dark-energy ratio, $R_E=|\Ok|/\OL$ (bridge). Hence
+$\Ok=2\chi\ag^2/\CQ\approx1.5\times10^{-3}$, $\OL\approx0.689$, $\Om\approx0.310$
+(\S\S\ref{sec:ratio},\ref{sec:premise}).
+\item[\textbf{M}] \emph{The magnitude (proposal).} $\ag$ is scale-blind (Theorem~\ref{thm:scale});
+the $122$-order hierarchy is the $D\!\to\!2$ \textsc{CosMIn} exponential, whose unit
+$24\pi^2=3\CQ=6\pi N$ ($N=4\pi$) is geometric, the carrier fixing the $O(1)$ multiplier
+$\mu=(6\chi\ag)^{1/4}$. The three cosmic phases cube it,
+$\Lambda L_{\rm P}^2=(2\chi)^3e^{-3\CQ(6\chi\ag)^{1/4}}\approx2.9\times10^{-122}$, within $0.7\%$
+--- a proposal resting on the dictionary plus the three-phase count (\S\ref{sec:scale}).
+\item[\textbf{E}] \emph{Predictions (falsifiable).} $|\Ok|\approx1.5\times10^{-3}$ (sign undetermined)
+and $w=-1$ (\S\ref{sec:predictions}).
+\end{enumerate}
+\noindent The cosmological constant carries two puzzles: the magnitude (why $\sim\!10^{-122}$, the
+proposal \textbf{M}) and the coincidence (why $\OL\sim\Om$ now, fixed by the deterministic fractions,
+\S\ref{sec:scale}). The single irreducible physics premise is the dictionary \textbf{P}; \S\ref{sec:status}
+states exactly what reduces and what does not.
+
+\section{Mathematical preliminaries}\label{sec:prelim}
+
+\subsection{The cosmological arena, defined geometrically}
+A homogeneous, isotropic universe is a Lorentzian four-manifold with metric
+$ds^2=-dt^2+a(t)^2\,d\Sigma_k^2$, where $d\Sigma_k^2$ is a maximally symmetric three-metric of
+constant curvature sign $k\in\{-1,0,+1\}$ and $a(t)>0$ is the scale factor. The Einstein field
+equations reduce to the \emph{Friedmann constraint}
+\begin{equation}
+\Big(\frac{\dot a}{a}\Big)^2=\frac{1}{3\Mpl^2}\,\rho-\frac{k}{a^2},
+\qquad H:=\frac{\dot a}{a},
+\label{eq:friedmann}
+\end{equation}
+where $\rho$ is the total energy density, $\Mpl$ is the (reduced) Planck mass --- a fixed
+dimensionful constant playing the role of a coupling --- and $H$ is the Hubble rate. Dividing by
+$H^2$ and writing $\rho_{\rm crit}:=3\Mpl^2H^2$ gives a partition of unity into dimensionless
+\emph{density fractions}
+\begin{equation}
+1=\Om+\OL+\Ok,\qquad
+\Om:=\frac{\rho_{\rm matter}}{\rho_{\rm crit}},\ \
+\OL:=\frac{\rho_\Lambda}{\rho_{\rm crit}},\ \
+\Ok:=-\frac{k}{a^2H^2}.
+\label{eq:partition}
+\end{equation}
+Here $\rho_\Lambda$ (``dark energy'') is a component with the special property that its density
+does not dilute as $a$ grows; the equation-of-state number $w:=p_\Lambda/\rho_\Lambda$ equals
+$-1$ for a true cosmological constant. \emph{Everything this paper computes about the present
+universe is a statement about the dimensionless numbers $\Om,\OL,\Ok,w$;} the dimensionful
+$\rho_\Lambda$ enters only once, as the single input of \S\ref{sec:scale}.
+
+
+\subsection{Heat kernels and spectral zeta functions}
+Let $D$ be a non-negative self-adjoint elliptic operator (a generalised Laplacian) on a compact
+Riemannian $d$-manifold $(M,g)$, with discrete spectrum $0\le\lambda_1\le\lambda_2\le\cdots$. Two
+classical objects encode its spectral content. The \emph{heat trace}
+\begin{equation}
+\Theta(\tau):=\operatorname{Tr}e^{-\tau D}=\sum_n e^{-\tau\lambda_n}
+\overset{\tau\to0^+}{\sim}\sum_{k\ge0}\tau^{(k-d)/2}\!\int_M b_k(x)\,dV_g
+\label{eq:heat}
+\end{equation}
+admits an asymptotic expansion whose coefficients $b_k(x)$ --- the \emph{Gilkey--Seeley--DeWitt
+coefficients} --- are universal polynomials in the curvature of $g$ and in the data of $D$~\cite{Vassilevich}. The
+\emph{spectral zeta function}
+\begin{equation}
+\zeta_D(s):=\sum_{\lambda_n>0}\lambda_n^{-s}=\frac{1}{\Gamma(s)}\int_0^\infty
+\tau^{s-1}\big(\Theta(\tau)-\dim\ker D\big)\,d\tau
+\label{eq:zeta}
+\end{equation}
+converges for $\Re s$ large and continues meromorphically. The value at the origin is finite and,
+in even dimension $d$, is fixed by a single heat coefficient,
+\begin{equation}
+\zeta_D(0)=\int_M b_d(x)\,dV_g-\dim\ker D.
+\label{eq:z0}
+\end{equation}
+The determinant of $D$ is defined by zeta-regularisation, $\log\det D=-\zeta_D'(0)$; the number
+$\zeta_D(0)$ controls how $\det D$ responds to an overall rescaling of $g$ (next subsection). For
+$d=4$ the relevant coefficient is $b_4$.
+
+
+\subsection{The organising lemma: scale invariance}
+One lemma, used throughout, separates what the spectral data can and cannot fix; it is stated here,
+before any physics, because it governs the whole construction.
+\begin{theorem}[scale invariance of the anomaly]\label{thm:scale}
+Let $D$ be a generalised Laplacian on a closed Riemannian manifold and consider the constant Weyl
+rescaling $g\mapsto\lambda^2 g$ for $\lambda>0$. Then the eigenvalues transform as
+$\lambda_n\mapsto\lambda_n/\lambda^2$, the zeta function transforms as
+$\zeta_D(s)\mapsto\lambda^{2s}\zeta_D(s)$, and therefore $\zeta_D(0)$ is invariant. Consequently
+$\ag=-\tfrac14\zero$ is invariant under a global change of scale.
+\end{theorem}
+\begin{proof}
+A constant Weyl rescaling multiplies the Laplacian by $\lambda^{-2}$, so each eigenvalue is
+divided by $\lambda^2$. Then $\zeta_D(s)=\sum\lambda_n^{-s}\mapsto\sum(\lambda_n/\lambda^2)^{-s}
+=\lambda^{2s}\sum\lambda_n^{-s}=\lambda^{2s}\zeta_D(s)$. Evaluating at $s=0$ gives the prefactor
+$\lambda^{0}=1$, hence $\zeta_D(0)\mapsto\zeta_D(0)$. Since $\ag$ is, by
+Theorem~\ref{thm:agamma}, a fixed multiple of such a $\zeta(0)$, it too is invariant.
+\end{proof}
+\begin{remark}[the Form/Size boundary]\label{rem:formsize}
+Theorem~\ref{thm:scale} is the formal statement of one organising
+boundary. \emph{Form} --- every dimensionless, scale-invariant datum (curvature ratios, the Euler
+number, the $(4\pi)^2$-multiples, $R_E$, $\OL$, $\Ok$) --- is fixed by $\zeta(0)$ and is derivable.
+\emph{Size} --- any absolute magnitude or length scale --- transforms with non-zero degree under
+dilations and is therefore invisible to $\zeta(0)$; it cannot be a $\zeta(0)$-theorem \emph{at all}.
+The $122$-order magnitude is a Size: this is precisely why it requires an external scale-setting input
+(the \textsc{CosMIn} mode count) and is tiered below the Form results --- not because the construction
+is incomplete, but because deduction from scale-invariant data yields only degree-zero objects.
+\end{remark}
+
+\subsection{The conformal (trace) anomaly}
+A field theory is \emph{conformal} when its classical action is invariant under Weyl rescalings
+$g\mapsto e^{2\omega}g$. The quantum effective action $W=\tfrac12\log\det D$ generically is
+\emph{not}: its response to an infinitesimal Weyl rescaling is the \emph{trace} (or conformal)
+\emph{anomaly}. In $d=4$ the anomaly is, by the Gilkey calculus~\cite{Duff}, a local combination of the only
+two independent conformal curvature invariants and a topological term:
+\begin{equation}
+\big\langle T^\mu{}_\mu\big\rangle=\frac{1}{(4\pi)^2}\Big(c\,W^2-a\,E_4\Big)+(\text{total deriv.}),
+\label{eq:anomaly}
+\end{equation}
+where $W^2=W_{\mu\nu\rho\sigma}W^{\mu\nu\rho\sigma}$ is the squared Weyl tensor and
+$E_4=\Riem^2-4\Ric^2+R^2$ is the Euler (Gauss--Bonnet) density, whose integral is topological:
+$\int_M E_4\,dV=32\pi^2\chi(M)$. The two rational numbers $a$ (``type-A'') and $c$ (``type-C'')
+are determined entirely by which fields run in the loop, through $b_4$. The number $a$ is the
+sole object needed here; it is a property of the field, not of the spacetime.
+
+
+\section{The photon number \texorpdfstring{$\ag=31/180$}{a=31/180} (Theorem)}\label{sec:agamma}
+
+\subsection{The full Gilkey coefficient}
+For a generalised Laplacian $D=-(\nabla^2+E)$ acting on sections of a vector bundle with bundle
+curvature $\Omega_{\mu\nu}$ (the commutator of covariant derivatives) and endomorphism $E$, the
+integrated fourth heat coefficient is, dropping total derivatives,
+\begin{equation}
+\int_M b_4\,dV=\frac{1}{(4\pi)^2}\,\frac{1}{360}\int_M \operatorname{tr}\Big\{
+60\,R\,E+180\,E^2+30\,\Omega_{\mu\nu}\Omega^{\mu\nu}
++\big(5R^2-2\Ric^2+2\Riem^2\big)\mathbf 1\Big\}\,dV,
+\label{eq:b4full}
+\end{equation}
+where $\operatorname{tr}$ and $\mathbf 1$ are taken on the bundle. The three ``matter'' terms
+($RE$, $E^2$, $\Omega^2$) vanish for a minimally coupled scalar and carry the field-dependence for
+higher-spin fields. The type-A charge is, as in \eqref{eq:anomaly}, the coefficient of $E_4$ after
+re-expressing the result in the basis $\{E_4,W^2,R^2\}$.
+
+
+\subsection{Anchoring the machinery on the scalar}
+The calculation is anchored on the scalar, where the type-A charge is the textbook $a_{\rm
+scalar}=1/360$. Two scalars must be distinguished. The \emph{minimal} scalar ($E=0$, $\Omega=0$)
+keeps only the last bracket of \eqref{eq:b4full},
+\begin{equation}
+b_4^{\rm min}=\frac{1}{(4\pi)^2}\,\frac{1}{360}\Big(5R^2-2\Ric^2+2\Riem^2\Big).
+\label{eq:b4scalar}
+\end{equation}
+The \emph{conformally} coupled scalar carries $D=-\square+\tfrac16 R$, hence the endomorphism
+$E=-\tfrac16 R$ (not $E=0$); then $60RE+180E^2=-10R^2+5R^2=-5R^2$, and the surviving invariant is
+$2\Riem^2-2\Ric^2$. The type-A charge is, by \eqref{eq:anomaly}, the coefficient of $E_4$ once
+the invariant is re-expressed in the basis $\{E_4,W^2,R^2\}$. Solving
+$\alpha E_4+\beta W^2+\gamma R^2=2\Riem^2-2\Ric^2$ for the conformal scalar (and, as a check,
+$=5R^2-2\Ric^2+2\Riem^2$ for the minimal one) gives in both cases the same $E_4$ coefficient:
+\begin{equation}
+(\alpha,\beta,\gamma)_{\rm conf}=(-1,3,0),\qquad (\alpha,\beta,\gamma)_{\rm min}=(-1,3,5),
+\qquad\Longrightarrow\qquad a_{\rm scalar}=-\frac{\alpha}{360}=\frac{1}{360}.
+\label{eq:ascalar}
+\end{equation}
+The $R^2$-coefficient $\gamma$ differs (the minimal scalar is not conformal, so it carries an
+extra $R^2$ piece), but the topological $E_4$ part --- the type-A charge --- is identical.
+\begin{lemma}\label{lem:scalar}
+The type-A conformal charge of a conformally coupled real scalar (with $E=-R/6$) is
+$a_{\rm scalar}=1/360$.
+\end{lemma}
+\noindent This is verified symbolically by the companion script (\S\ref{sec:pipeline}).
+
+
+\subsection{From the scalar to the photon, without an imported integer}
+The photon is a $U(1)$ gauge field; the gauge-fixed Maxwell operator on the round $S^4$ is the
+Hodge--de Rham Laplacian on one-forms, $\Delta_1$, with the gauge redundancy removed by two
+minimally coupled (Faddeev--Popov) scalar ghosts $\Delta_0$. The conformal anomaly charge is read
+from the integrated heat coefficient, and the two pieces are computed directly from
+\eqref{eq:b4full} on the unit $S^4$ (where $R=12$, so as endomorphisms $\Ric=3\cdot\mathbf 1$,
+giving for the one-form bundle $\operatorname{tr}E=-R=-12$, $\operatorname{tr}E^2=36$,
+$\operatorname{tr}\Omega_{\mu\nu}\Omega^{\mu\nu}=-\Riem^2=-24$, bundle dimension $4$; for the
+scalar ghost $E=\Omega=0$, dimension $1$):
+\begin{equation}
+\zeta_{\Delta_1}(0)=\int_{S^4}b_4^{(1)}=-\frac{2}{45},\qquad
+\zeta_{\Delta_0}(0)=\int_{S^4}b_4^{(0)}=\frac{29}{90},
+\label{eq:pieces}
+\end{equation}
+where here $\zeta(0)$ denotes the integrated $b_4$ coefficient (the local conformal anomaly; the
+separate global zero-mode count is not part of the type-A charge). The gauge-fixed combination is
+\begin{equation}
+\zeta_{\rm Maxwell}(0)=\zeta_{\Delta_1}(0)-2\,\zeta_{\Delta_0}(0)
+=-\frac{2}{45}-2\cdot\frac{29}{90}=-\frac{31}{45},
+\qquad
+\boxed{\;\ag=-\tfrac14\,\zeta_{\rm Maxwell}(0)=\frac{31}{180}\approx0.172222\;}
+\label{eq:agamma}
+\end{equation}
+The non-conformal $R^2$ pieces of the individual operators cancel in the gauge-invariant
+combination (Maxwell theory is conformal in four dimensions), leaving the pure type-A result.
+\begin{theorem}\label{thm:agamma}
+The type-A conformal anomaly charge of the photon is the rational number
+$\ag=31/180$, obtained from $\zeta_{\rm Maxwell}(0)=\zeta_{\Delta_1}(0)-2\zeta_{\Delta_0}(0)=-31/45
+=-4\ag$ with no externally imported coefficient.
+\end{theorem}
+\noindent The factor $4$ between $\zeta_{\rm Maxwell}(0)$ and $\ag$ is the topological prefactor
+$\int_{S^4}E_4/(16\pi^2)=4=2\chi(S^4)$ (\S\ref{sec:ratio}); it is fixed, not chosen. The value
+$\ag=31/180=62/360$ is the standard photon type-A anomaly~\cite{Duff} (the textbook ``$62$'' in the
+free-field set $1{:}\tfrac{11}{2}{:}62$ for scalar:Weyl-fermion:vector, normalised to $a_{\rm scalar}=1/360$);
+it is reproduced here from the heat kernel rather than imported.
+
+\begin{remark}[independent spectral cross-check]\label{rem:spectral}
+Equation~\eqref{eq:agamma} is obtained above from the integrated Gilkey coefficient. It is reproduced
+by a second, independent route --- direct summation of the actual $S^4$ eigenvalue spectra, from which
+the heat-kernel constant term is extracted by analytic continuation. The transverse-vector and
+minimally-coupled-scalar contributions, $\zeta_{\rm transv}(0)=19/30$ and
+$\zeta_{\rm min}(0)=-61/90$, sum to $\zeta_{\Delta_1}(0)=-2/45$; with the ghost $\zeta_{\Delta_0}(0)=29/90$
+this gives $\zeta_{\rm Maxwell}(0)=-31/45$ and $\ag=0.17222\ldots$, agreeing with the symbolic value to
+eight digits. The two routes --- symbolic Gilkey and numerical spectral --- are mutually certifying.
+\end{remark}
+
+\section{The parameter-free ratio (Theorem)}\label{sec:ratio}
+
+\subsection{The four-sphere and the no-boundary cap}
+The Euclidean continuation of a universe dominated by a positive cosmological constant is the
+round four-sphere $S^4$; the quantum state of such a universe (the no-boundary proposal) is
+computed on a hemispherical \emph{cap} $D^4\subset S^4$ that caps off smoothly with no initial
+boundary. For the unit $S^4$ one has $R=12$, $\Ric=3g$, and the curvature invariants
+\begin{equation}
+R^2=144,\qquad \Ric^2=36,\qquad \Riem^2=24,\qquad \mathrm{Vol}=\tfrac{8}{3}\pi^2.
+\end{equation}
+Hence $E_4=24$ pointwise and $\int_{S^4}E_4\,dV=24\cdot\tfrac83\pi^2=64\pi^2$, so that the
+topological prefactor that will appear below is
+\begin{equation}
+\frac{\int_{S^4}E_4}{16\pi^2}=\frac{64\pi^2}{16\pi^2}=4=2\chi(S^4),\qquad \chi(S^4)=2,
+\end{equation}
+an exact, elementary check of the Gauss--Bonnet--Chern normalisation. The four-dimensional charge
+that normalises the anomaly on the cap is the integral of Branson's $Q$-curvature, computed
+elementarily: on the unit $S^4$ the $Q$-curvature is $Q_4=\tfrac16R^2-\tfrac12\Ric^2=6$, the
+boundary three-sphere has $\mathrm{Vol}(S^3)=2\pi^2$, and the polar integral over the hemisphere
+is $\int_0^{\pi/2}\sin^3\theta\,d\theta=\tfrac23$, so
+\begin{equation}
+\CQ=\int_{\rm cap}Q_4\,dV=Q_4\cdot\tfrac23\,\mathrm{Vol}(S^3)=6\cdot\tfrac23\cdot2\pi^2=8\pi^2.
+\label{eq:CQ}
+\end{equation}
+The full-sphere total is $\int_{S^4}Q_4\,dV=16\pi^2=8\pi^2\chi$ (the four-dimensional
+Gauss--Bonnet for $Q$-curvature on the conformally flat $S^4$~\cite{Branson}), so the hemisphere
+charge is also topological, $\CQ=\tfrac12\!\int_{S^4}Q_4=4\pi^2\chi$. Thus $\CQ=4\pi^2\chi=
+\tfrac12\omega^2=2\pi N$ carries the same Euler number $\chi$ as the prefactor and the carrier.
+
+
+\subsection{The Euclidean quotient (theorem)}
+On the cap the regularised one-loop determinant carries the anomaly through $\zeta_{\rm
+Maxwell}(0)=-4\ag$, normalised by the $Q$-curvature charge \eqref{eq:CQ}. This defines a
+\emph{Euclidean}, dimensionless quotient
+\begin{equation}
+\boxed{\;R_E:=\frac{\ag}{\CQ}=\frac{\ag}{8\pi^2}=\frac{31}{1440\,\pi^2}\approx2.18122\times10^{-3}\;}
+\label{eq:theratio}
+\end{equation}
+\begin{theorem}\label{thm:ratio}
+The Euclidean conformal-anomaly quotient \eqref{eq:theratio} is parameter-free, equals
+$31/1440\pi^2$ exactly, and is exact for the free Maxwell field: with no interactions there are no
+higher-loop vertices, so $\zeta_{\rm Maxwell}(0)$ \emph{is} the anomaly, a fixed scheme-independent
+rational of the heat kernel.
+\end{theorem}
+\noindent The reach is exactly this: a Euclidean ratio of anomaly and curvature data on the cap.
+Turning it into a statement about the observed universe requires identifying $R_E$ with the
+present-epoch Lorentzian Friedmann ratio --- a physical postulate (the exactness above protects only
+the Euclidean quotient, not the full cosmological ratio).
+
+\begin{remark}[the horizon solid angle $\omega=4\pi$, and the topological cube]
+Writing $\omega:=4\pi$ for the horizon two-sphere solid angle, every dimensionful-geometry factor
+is a power of $\omega$: $\CQ=\tfrac12\omega^2$, $\int E_4=4\omega^2$, $A/G|_{\rm lift}=2\omega^2$,
+the mode count $N=\omega$, the scale-fixing unit $24\pi^2=3\CQ=\tfrac32\omega^2$, and the
+prefactor $(2\chi)^3=64$. Only $\ag$ carries field content. Two relations make the structure
+explicit. First $\CQ=2\pi N$, so the geometric reading $24\pi^2=3\CQ$ equals $6\pi N$ with
+$N=4\pi$: the $Q$-charge is $2\pi$ times the mode number, and the exponent unit \emph{is} the
+mode postulate. Second the magnitude factorises as a cube,
+$\Lambda L_{\rm P}^2=(2\chi)^3e^{-3\CQ\mu}=\big[\,2\chi\,e^{-\CQ\mu}\,\big]^3$, one factor per
+cosmological phase --- the three-phase mode counts being equal (\S\ref{sec:scale}) is exactly the
+statement that the three per-phase weights coincide. The surface-to-volume bridge is the squared
+horizon radius $(\Mpl/H)^2$, the only place a scale enters.
+\end{remark}
+
+\section{The single Euclidean--Lorentzian dictionary (the only premise)}\label{sec:premise}
+The mathematics above is scale-invariant and physics-free. Turning the Euclidean invariants
+$\{\ag,\CQ,R_E\}$ into statements about the observed universe needs exactly one assumption, here stated
+as a single dictionary with two inseparable facets --- a \emph{bridge} (the charge ratio is a Friedmann
+ratio) and a \emph{carrier} (the integrated anomaly is the dark-energy fraction). Stated precisely, this
+is two identifications plus one normalisation: the factor $4=2\chi$ multiplying $\ag$ in the carrier is
+\emph{selected by the data} (the Jacobson-vs-Padmanabhan ambiguity $A/4G$ vs $A/G$, Remark below) and
+only then identified with the Euler number; ``one premise'' is shorthand for this package, not a claim
+that geometry forces the factor. Everything physical in the paper enters here and nowhere else.
+
+\begin{postulate}[the bridge, ``A5/P5'']\label{post:bridge}
+The Euclidean conformal-anomaly quotient equals the present-epoch Friedmann observable,
+\[
+R_E=\frac{|\Ok|}{\OL}\qquad\text{at the present reference epoch.}
+\]
+Operationally this is the holographic lift: the local semiclassical anomaly density is
+$\rho_{\rm anom}/\rho_{\rm crit}\sim(\ag/8\pi^2)(H/\Mpl)^2$, utterly negligible today; the
+dimensionless $O(1)$ ratio appears only after counting $N_{\rm eff}\sim(\Mpl/H)^2$ horizon degrees
+of freedom. The scaling is forced; the exact $O(1)$ carrier is fixed in \S\ref{sec:premise}.
+\end{postulate}
+
+The Euclidean quotient \eqref{eq:theratio} and the bridge Postulate~\ref{post:bridge} fix the
+\emph{ratio} $|\Ok|/\OL$ but not the individual fractions. Normalising them requires one further
+statement, about the integer that multiplies the anomaly. First note that the number $4\ag$
+itself is a \emph{proved} integrated $S^4$ anomaly invariant, reachable by two consistent routes,
+\begin{equation}
+\big|\zeta_{\rm Maxwell}(0)\big|=4\ag,\qquad
+\frac{\ag}{16\pi^2}\int_{S^4}E_4=\frac{\ag}{16\pi^2}\,64\pi^2=4\ag=\frac{31}{45},
+\label{eq:fourag}
+\end{equation}
+the second using the topological prefactor $4=2\chi$. What is \emph{not} a theorem is the physical
+identification of this number with the dark-energy fraction.
+\begin{postulate}[the carrier; second facet of A5/P5]\label{post:emergent}
+Gravity is emergent/thermodynamic (Sakharov--Jacobson--Padmanabhan), and the dark-energy fraction
+accumulates over the surface degree-of-freedom count $N_{\rm surf}=A/G=4S_{\rm dS}$ of the de
+Sitter horizon, so that $\OL=4\ag$. Equivalently, $\OL$ equals the full integrated Maxwell anomaly,
+$\OL=|\zeta_{\rm Maxwell}(0)|=2\chi\,\ag$: the factor multiplying $\ag$ is the Euler number
+$2\chi=\int E_4/16\pi^2=4$ already proved in \S\ref{sec:ratio}, not a separate constant.
+\end{postulate}
+Together with Postulate~\ref{post:bridge} and the closure $1=\Om+\OL+\Ok$ this fixes
+\begin{equation}
+\OL=4\ag=\frac{31}{45}\approx0.68889,\qquad
+\Ok=4\ag\cdot\frac{\ag}{8\pi^2}=\frac{\ag^2}{2\pi^2}\approx1.5\times10^{-3},\qquad
+\Om=1-\OL-\Ok\approx0.30961,
+\label{eq:fractions}
+\end{equation}
+where $\Ok$ follows from the bridge applied to the deterministic $\OL$. The matter fraction is a
+clean, parameter-free match to observation.
+\begin{remark}[the carrier factor is the Euler number $2\chi$]
+The equilibrium principle does not fix the carrier alone: Jacobson's $\delta Q=T\,\delta S$~\cite{Jacobson}
+counts $S_{\rm dS}=A/4G$ (giving $\OL=\ag$), while Padmanabhan's equipartition~\cite{CosMIn} counts
+$A/G=4S_{\rm dS}$ (giving $\OL=4\ag$); the two differ by the factor $4$, which the data select. That
+factor is not free --- it is the Euler number $2\chi=\int E_4/16\pi^2=4$, one number in three roles:
+it normalises the anomaly invariant $\zeta_{\rm Maxwell}(0)=-2\chi\,\ag$ (\S\ref{sec:ratio}, proved),
+it is the carrier $\OL=|\zeta_{\rm Maxwell}(0)|=2\chi\,\ag$ (this section), and it is the magnitude
+prefactor $(2\chi)^3$ (\S\ref{sec:scale}). Every dimensionless output is then built from
+$\{\ag,\chi,\omega\}$ alone,
+\[
+\OL=2\chi\,\ag,\qquad \Ok=\frac{2\chi\,\ag^2}{\CQ},\qquad
+\mu=(6\chi\,\ag)^{1/4},\qquad \Lambda L_{\rm P}^2=(2\chi)^3e^{-3\CQ(6\chi\ag)^{1/4}},
+\]
+with $\chi=2$ and $\omega=4\pi$ pure geometry ($\CQ=\tfrac12\omega^2$, the unique positive root of
+$\CQ=\tfrac12\omega^2=2\pi\omega$) and $\ag$ the sole field number. This is a consolidation, not new
+proof power: $\OL=|\zeta_{\rm Maxwell}(0)|$ is still the A5/P5 carrier premise, now without a free
+factor.
+\end{remark}
+
+\section{The absolute magnitude (a parameter-free proposal)}\label{sec:scale}
+The anomaly is scale-blind, so $\ag$ alone cannot set the size; the size is supplied instead by the
+\textsc{CosMIn}/$D{\to}2$ mode count, parameter-free, with the carrier fixing the $O(1)$ multiplier.
+The result matches observation but rests on premises, and is offered as a proposal.
+
+\begin{corollary}[$\ag$ does not set the size]\label{cor:size}
+The anomaly $\ag$ fixes every dimensionless datum of the cap (shape, curvature ratios, the
+$(4\pi)^2$-multiples of \S\ref{sec:ratio}) and is, by Theorem~\ref{thm:scale}, blind to its overall
+size. The $122$-order hierarchy therefore cannot come from $\ag$; it comes from the
+\textsc{CosMIn} mode-counting exponential $e^{-24\pi^2\mu}$, whose unit $24\pi^2=6\pi N$ with
+$N=4\pi$ is the $D\!\to\!2$ horizon geometry (parameter-free). What $\ag$ supplies, through the
+carrier, is only the $O(1)$ multiplier $\mu$; there is no contradiction between this corollary and
+the parameter-free value below.
+\end{corollary}
+
+Promoting the anomaly to a semiclassical source (Starobinsky-type) places the de Sitter fixed
+points at $H\sim\Mpl$ and $H=0$, never at the observed $H_0$, confirming the corollary: the size is
+not a fixed point of the anomaly dynamics. It is set instead by holographic mode counting, as the
+following makes precise.
+
+\begin{remark}[the one-loop scale, the CosMIn anchor, and the parameter-free value]
+A single anomaly-induced $S^4$ weight $\ln Z(x)=\pi x^2-4\ag\ln x$ extremises at
+$\Lambda L_{\rm P}^2=3\pi/2\ag\approx27$: the Planck scale. This is the bare one-phase problem, not
+the mechanism. The mechanism is \textsc{CosMIn}~\cite{Padmanabhan2012,CosMIn,CosMIn2017}: the number of modes
+crossing the Hubble radius across the three cosmic phases is a fixed $N$, giving
+$\Lambda L_{\rm P}^2=(\text{prefactor})\,e^{-24\pi^2\mu}$ with $\mu=O(1)$. Three facts fix it.
+(i)~The information unit is $N=4\pi$ because the quantum-corrected spectral dimension flows to $D=2$
+at the Planck scale, making the relevant object the unit two-sphere of area
+$4\pi$~\cite{CosMIn2017,SpecDim}; this is the framework's $\omega$. (ii)~The exponent unit
+$24\pi^2=3\CQ=6\pi N$ is then the mode postulate read geometrically; on this unit $\ag$ is only the
+field-dependent $O(10^{-3})$ residual ($N=4\pi[1+O(10^{-3})]$, the residual scale being
+$4\ag/\CQ\approx9\times10^{-3}$). (iii)~The $O(1)$ multiplier is supplied by the carrier,
+$\mu=(3\OL)^{1/4}=(6\chi\ag)^{1/4}\approx1.199$; this is where $\ag$ acts \emph{strongly}, since
+$\mu=1$ would miss the observed value by $21$ orders. With the Euler prefactor $(2\chi)^3$ the
+result is parameter-free,
+\begin{equation}
+\Lambda L_{\rm P}^2=(2\chi)^3\,e^{-3\CQ(6\chi\ag)^{1/4}}=64\,e^{-24\pi^2(31/15)^{1/4}}
+\approx2.9\times10^{-122},
+\label{eq:inputfree}
+\end{equation}
+from $\ag=31/180$ and $\chi=2$ alone, within $0.7\%$ of the observed value. \emph{Status:}
+\eqref{eq:inputfree} is a proposal, not a unique derivation. The exponent unit and $N=4\pi$ are
+geometric; the prefactor $(2\chi)^3$ and the identification of \textsc{CosMIn}'s $O(1)$ number with
+the carrier $\mu=(6\chi\ag)^{1/4}$ rest on the carrier premise and a single \textsc{CosMIn}
+constraint. (\textsc{CosMIn}'s nominal prefactor is the Friedmann $3$; the three-phase cube
+$(2\chi)^3=64$ differs by $\ln(64/3)/24\pi^2\approx0.013$ in $\mu$, well inside the $O(1)$ band.)
+Two roles of $\ag$ thus coexist without tension: a $10^{-3}$ residual on the exponent
+unit, but the controlling $O(1)$ multiplier of the value via the carrier. The falsifier is the
+$0.7\%$ value gap together with the $I_c$ residual; absent the carrier/\textsc{CosMIn} step the
+magnitude reverts to one measured input.
+\end{remark}
+
+\begin{proposition}[the de Sitter determinant does not supply the size]\label{prop:det}
+The natural route to \emph{remove} the \textsc{CosMIn} input --- compute the one-loop functional
+determinant ($\zeta'(0)$, the de Sitter ``instanton entropy'') directly on $S^4$ --- is closed by
+explicit computation, and closed negatively. For the conformal scalar the spectral zeta gives
+$\zeta(0)=-1/90$ (reproducing the known scalar anomaly, which validates the method) and
+$\zeta'(0)\approx-0.0446$, so the determinant enters $\ln Z$ as $\tfrac12\zeta'(0)\approx-0.022$, an
+$O(1)$ factor $e^{-\frac12\zeta'(0)}\approx1.02$. The anomaly-induced weight
+$\ln Z(x)=\pi x^2-4\ag\ln x$ has its only stationary point at $\Lambda L_{\rm P}^2=3\pi/2\ag\approx27$
+(the Planck scale; a minimum of $\ln Z$, with runaway to $\Lambda\to0$), and the area law
+$S_{\rm dS}=3\pi/\Lambda L_{\rm P}^2$ is circular (it returns the entropy \emph{in terms of} $\Lambda$).
+The magnitude exponent needs $3\CQ\mu\approx284$; the $S^4$ determinant supplies $\approx0.022$, smaller
+by $\sim10^4$. Hence the $122$ orders cannot originate in the $S^4$ functional determinant:
+Corollary~\ref{cor:size} is confirmed \emph{by computation}, and the exponential suppression law remains
+an imported (holographic) input, not a determinant output.
+\end{proposition}
+
+\subsection{Strength of the proposal}
+\begin{proposition}[leverage]\label{prop:leverage}
+Since $\mu=(6\chi\ag)^{1/4}$ sits in the exponent, the magnitude is extremely sensitive to $\ag$:
+\[
+\frac{d\ln(\Lambda L_{\rm P}^2)}{d\ln\ag}=-3\CQ\cdot\frac{\mu}{4}=-6\pi^2\mu\approx-71 .
+\]
+A $1.5\%$ error in $\ag$ moves $\Lambda L_{\rm P}^2$ by a factor $\approx3$; setting $\mu=1$ (dropping
+the carrier dressing) misses by $\sim21$ orders. The exact heat-kernel value $\ag=31/180$ landing
+within $0.7\%$ of observation is therefore a narrow target, not an $O(1)$ near-miss.
+\end{proposition}
+
+\begin{proposition}[two-point consistency of $\ag$]\label{prop:twopoint}
+The one number $\ag$ enters two cosmological observables in two different functional forms, and
+reverse-engineering it from each is consistent with the heat-kernel value. Using the observed
+$\OL=0.6847$ and $\Lambda L_{\rm P}^2=2.888\times10^{-122}$,
+\[
+\underbrace{\ag=\tfrac14\OL=0.17117}_{\text{linear (carrier)}},\qquad
+\underbrace{\ag=\tfrac{1}{6\chi}\Big[\!-\tfrac{1}{3\CQ}\ln\tfrac{\Lambda L_{\rm P}^2}{(2\chi)^3}\Big]^{4}=0.17224}_{\text{exponential (magnitude)}},\qquad
+\underbrace{\ag=\tfrac{31}{180}=0.17222}_{\text{theorem}} .
+\]
+The spread is $0.6\%$. This is a consistency check, not two independent derivations: the
+``exponential'' value is the algebraic inversion of the magnitude formula, so its agreement with the
+heat-kernel value is forced by the leverage of Prop.~\ref{prop:leverage}, and the ``linear'' value is
+the $\OL$ residual (\S\ref{sub:triang}).
+\end{proposition}
+
+\begin{proposition}[the $I_c=4\pi$ triangulation, $\ag$-free]\label{prop:Ic}
+The \textsc{CosMIn} information unit $I_c$ is, in this framework, the horizon solid angle $\omega=4\pi$
+(the unique positive root of $\CQ=\tfrac12\omega^2=2\pi\omega$). Geometrically $I_c=4\pi=12.5664$; the
+value extracted from the data through \textsc{CosMIn}'s relations is $12.5645$, a residual of
+$-1.5\times10^{-4}$. This node carries no field content (pure $\{\chi,\omega\}$): where \textsc{CosMIn}
+\emph{postulates} $I_c=4\pi$, the framework \emph{derives} it as $\omega$. Geometry meets data at the
+$10^{-4}$ level; this residual is, however, the $0.7\%$ magnitude gap compressed by the large exponent
+(\S\ref{sub:triang}), not a precision test independent of it. The robust content is qualitative: the
+postulated information unit is here a derived geometric quantity.
+\end{proposition}
+
+\noindent In energy-density form the same proposal gives
+$\rho_\Lambda L_{\rm P}^4=\Lambda L_{\rm P}^2/8\pi=1.16\times10^{-123}$, within $1.5\%$ of the observed
+$1.14\times10^{-123}$.
+
+\begin{proposition}[the residuals are measurement-limited]\label{prop:meas}
+The framework's derived values are exact rationals/transcendentals; every residual against data is
+smaller than the current measurement uncertainty, which is dominated by the Hubble tension. Since
+$\Lambda\propto H_0^2\OL$, the spread $H_0=67.4$--$73.0$ alone gives the observed $\Lambda L_{\rm P}^2$
+a $\pm17\%$ band, and $\OL=0.6847\pm0.0073$ adds $\pm1.1\%$. The magnitude residual $+0.7\%$, the $\OL$
+residual $+0.61\%$ ($+0.57\sigma$) and the two-point $\ag$ spread $0.6\%$ all sit well inside, with the
+exact theorem value of $\ag$ at the centre of the two-point bracket. The misses are therefore
+consistent with measurement, not framework error; confirmation awaits a tighter $H_0$ and Euclid/DESI.
+\end{proposition}
+
+\subsection{What the magnitude proposal establishes, and what it does not}\label{sub:triang}
+The boundary is worth stating once, in both directions, and the originality of the magnitude is more
+limited than a first reading suggests. \emph{For} the proposal: a parameter-free formula matching to
+$0.7\%$ ($\rho_\Lambda$ to $1.5\%$), with $\ag$ entering the exponent at leverage $-71$
+(Prop.~\ref{prop:leverage}), so the hit is a narrow target; the information unit $I_c=\omega=4\pi$ is
+\emph{derived} as the horizon solid angle where \textsc{CosMIn} merely postulates $N\approx4\pi$
+(Prop.~\ref{prop:Ic}); the residuals are measurement-limited (Prop.~\ref{prop:meas}). \emph{Against} it:
+the exponential suppression law is imported, and the direct $S^4$ determinant confirms the geometry does
+not produce it (Prop.~\ref{prop:det}). Most importantly --- and this work states it plainly --- the
+exponent $24\pi^2$ is \emph{not} original to the construction: it is \textsc{CosMIn}'s published value,
+$\Lambda L_{\rm P}^2=3\,e^{-24\pi^2\mu}$~\cite{Padmanabhan2012,CosMIn,CosMIn2017}. What this work adds is threefold and
+geometric: the \emph{reinterpretation} $24\pi^2=3\CQ=6\pi N$ (the exponent read as the $Q$-curvature
+charge over three phases), the Euler prefactor $(2\chi)^3=64$ in place of \textsc{CosMIn}'s $3$, and the
+parameter-free multiplier $\mu=(6\chi\ag)^{1/4}$ where \textsc{CosMIn} leaves $\mu$ a free $O(1)$ number.
+The two $\ag$-consistency checks are correspondingly \emph{not} independent derivations: the
+``exponential'' value of $\ag$ is the algebraic inversion of the magnitude formula, and the $I_c$
+residual is the same $0.7\%$ gap compressed by the large exponent, not a separate precision test. The
+honest status is thus stronger than ``coincidence'' and weaker than ``theorem'': a parameter-free
+\emph{proposal} built on \textsc{CosMIn}'s exponential, to which the framework contributes the geometric
+reading, the prefactor, and the value of $\mu$. The imported suppression law is the load-bearing
+assumption; \S\ref{sec:status} tiers it.
+
+\subsection{The coincidence problem (fixed by self-consistency)}\label{sec:coincidence}
+The coincidence problem --- why matter and dark energy are comparable \emph{now}, despite scaling
+differently with $a$ --- is logically independent of the magnitude problem and, in this framework,
+is fixed rather than selected. Two premises close the loop. The carrier makes the dark-energy
+fraction deterministic, $\OL=4\ag\approx0.69$ (fixed ratio $\OL/\Om\approx2.23$), so the
+``$\OL\sim\Om$ now'' coincidence is simply a restatement of $4\ag$, not a tuning. Independently the
+mode count fixes the absolute scale $\Lambda L_{\rm P}^2\propto e^{-24\pi^2\mu}$
+(\S\ref{sec:scale}). With $\Lambda$ fixed and $\OL$ fixed,
+the present Hubble rate is then \emph{determined}, not separately measured,
+\begin{equation}
+H_0=\sqrt{\frac{\Lambda}{3\,\OL}}=\sqrt{\frac{\Lambda}{12\ag}},
+\end{equation}
+and so is the entire dimensionless present state. With $\OL(a)=\OL/(\OL+\Om a^{-3})$ the
+deceleration parameter changes sign at $\OL=\tfrac13$,
+\begin{equation}
+z_{\rm eq}=(\OL/\Om)^{1/3}-1\approx0.31,\qquad z_{\rm acc}=(2\OL/\Om)^{1/3}-1\approx0.64,
+\end{equation}
+and ``now'' is the unique epoch $H=H_0$ on the approach to the de Sitter attractor. No observer
+selection is invoked: the epoch is fixed by the deterministic value plus the single scale input
+(which remains measured --- this is not a magnitude solution; see \S\ref{sec:status}). The
+geometric factors are powers of the single solid angle $\omega=4\pi$ (\S\ref{sec:ratio}), and the
+scale-fixing unit is the mode postulate read geometrically: $24\pi^2=3\CQ=6\pi N$ with $N=\omega$,
+the $D{\to}2$ two-sphere (\S\ref{sec:scale}). What this fixes is the exponent's structure, not the
+absolute value.
+
+
+\section{Falsifiable predictions}\label{sec:predictions}
+Given the bridge and carrier, the construction makes two sharp, dimensionless predictions:
+\begin{equation}
+|\Ok|=\frac{\ag^2}{2\pi^2}\approx1.503\times10^{-3},\qquad w=-1.
+\end{equation}
+The \emph{magnitude} of $\Ok$ at the $10^{-3}$ level is the cleanest unique signature. Its
+\emph{sign} (open universe, $\Ok>0$) is \emph{conditional on the cap branch}: the Euclidean
+saddle condition $\ag\cos^4\delta\theta=\sin\delta\theta$ has the positive root
+$\delta\theta_*\approx0.16391$, but the mapping of that branch to the Lorentzian sign of $\Ok$ is
+part of the A5/P5 identification, not a theorem. The curvature prediction is the target of the
+Euclid survey~\cite{Euclid} (DR1--DR3); it sits within $\sim\!1\sigma$ of the tightest current bound
+($\Ok=0.0007\pm0.0019$ from \emph{Planck} lensing$+$BAO), and several late-universe analyses mildly
+favour the open sign, while \emph{Planck} alone (closed) pulls the other way. The prediction $w=-1$
+follows from interpreting the dark-energy component as a true cosmological constant; it is
+\emph{not} derived dynamically from $\ag$ alone. It is the sharpest live test: DESI
+DR2~\cite{DESIDR2} prefers an evolving $w$ crossing $-1$ (the ``Quintom-B'' direction) at the
+$3$--$4\sigma$ level, which would falsify the static reading if it consolidates. The phantom-divide
+crossing is forbidden for a single scalar but allowed for a four-derivative source; the photon
+anomaly is of that class, so the data-preferred $w(z)$ is reachable in principle --- an open
+derivation, not a contradiction. A separate note: the choice of the \emph{photon} as the relevant
+field is an infrared/effective-field-theory selection (the massless gauge sector dominating the
+late-time conformal dynamics), argued by exhaustion --- not a mathematical uniqueness theorem over
+all ultraviolet completions.
+
+
+\section{Status and independent verification}\label{sec:status}
+A flat list of ``proved'' rows would falsely suggest many independent supports. The honest
+structure is a tree: three theorematic cores (A--C), the integrated invariant (D), and then --- at
+the dictionary layer (the single physics premise) --- its two facets, the magnitude mechanism, and
+the predictions.
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Block & Content & Status \\
+\midrule
+A & heat kernel: scalar control ($E{=}{-}R/6$), Maxwell $\Delta_1{-}2\Delta_0$, $\ag{=}31/180$ & proved \\
+B & $S^4$ geometry: $\int E_4{=}64\pi^2$, $4{=}2\chi$, $\CQ{=}4\pi^2\chi{=}8\pi^2$ & proved \\
+C & Euclidean anomaly quotient $R_E=\ag/\CQ=31/1440\pi^2$ & proved (Euclidean only) \\
+D & integrated invariant $|\zeta_{\rm Maxwell}(0)|=2\chi\,\ag=4\ag$ ($2\chi=\int E_4/16\pi^2$) & proved (as invariant) \\
+\midrule
+E1 & background: local anomaly $\rho_{\rm anom}\sim H^4$; holographic lift $N_{\rm eff}\propto(\Mpl/H)^2$ & standard / argued \\
+\textbf{Dict} & \textbf{one dictionary}: carrier $\OL{=}|\zeta_{\rm Maxwell}(0)|{=}2\chi\ag$ \emph{and} bridge $R_E{=}|\Ok|/\OL$ & A5/P5 premise \\
+E5 & \textsc{CosMIn} magnitude mechanism $\Lambda L_{\rm P}^2{=}(2\chi)^3e^{-3\CQ\mu}$; $N{=}4\pi$ ($D{\to}2$) & anchored; value a proposal \\
+\midrule
+F & $\OL,\Ok,\Om,w$ & conditional predictions \\
+G & absolute magnitude $\Lambda L_{\rm P}^2=(2\chi)^3e^{-3\CQ(6\chi\ag)^{1/4}}$ & parameter-free proposal ($0.7\%$) \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{equation*}
+\boxed{\;\begin{aligned}
+&\text{Proved: }\ \ag,\ \CQ,\ R_E,\ |\zeta_{\rm Maxwell}(0)|=2\chi\ag.\\
+&\text{One dictionary (A5/P5): }\ \OL=|\zeta_{\rm Maxwell}(0)|,\ \ R_E=|\Ok|/\OL.\\
+&\text{Proposal: the magnitude.}
+\end{aligned}\;}
+\end{equation*}
+\noindent The Euler factor $2\chi=4$ ties three rows: the anomaly invariant
+$\zeta_{\rm Maxwell}(0)=-2\chi\ag$ (D), the carrier $\OL=2\chi\ag$ (Dict), and the prefactor
+$(2\chi)^3$ (E5); see \S\ref{sec:premise}.
+\noindent In one line: \emph{the mathematics proves the Euclidean anomaly quotient; the cosmology
+begins at the dictionary; the magnitude is a parameter-free proposal on top of it.} This is also
+the self-falsification verdict: a reader who does not know the cosmological-constant problem, given
+only the script, can re-derive rows A--D with no physics and no hidden inputs, but cannot confirm
+the dictionary, E5, F or G as theorems --- which is exactly the claim. Each row can thus be checked
+independently against its stated status.
+\begin{remark}[what reduces, and what does not]
+Every geometric quantity above is a theorem: $\ag$, $\chi$, $\CQ=4\pi^2\chi=\tfrac12\omega^2$, the Euler
+factor $2\chi$, the invariant $|\zeta_{\rm Maxwell}(0)|=2\chi\ag$ (equivalently the integrated
+trace anomaly $\int_{S^4}\langle T^\mu{}_\mu\rangle=-(\ag/16\pi^2)\!\int E_4=-2\chi\ag$), and the ratio
+$R_E=\ag/\CQ$. What is \emph{not} derivable inside the geometry is the dictionary identifying these
+Euclidean invariants with Lorentzian cosmology (carrier $\OL=2\chi\ag$, bridge $R_E=|\Ok|/\OL$); the
+magnitude needs in addition the cosmological three-phase count. By the scale-invariance lemma
+(Theorem~\ref{thm:scale}) the absolute scale cannot be a $\zeta(0)$-theorem at all, so its resting on an
+input is structural, not an unfilled gap. Net: the geometry is closed; one dictionary and one epoch count
+remain irreducible.
+\end{remark}
+
+\section{Context and what is new}\label{sec:context}
+Each ingredient has an established pedigree; the novelty is their combination and the sharp scope.
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+\item The Euclidean quotient is exact because the Maxwell field is free --- no interactions, hence no
+higher-loop corrections; the type-A coefficient is a fixed rational of the heat kernel~\cite{Vassilevich}.
+\item The infrared (horizon) origin of the vacuum scale is the holographic proposal~\cite{CKN} (see
+also the sequestering approach~\cite{KaloperPadilla});
+the addition here is Theorem~\ref{thm:scale}, which shows $\ag$ cannot itself set the scale, and
+the \textsc{CosMIn}/$D{\to}2$ identification that supplies it parameter-free.
+\item The premises live inside emergent gravity; the carrier ambiguity is the
+Jacobson-vs-Padmanabhan factor of four (\S\ref{sec:premise}), here read as the Euler $2\chi$.
+\item The magnitude/coincidence split is Weinberg's~\cite{Weinberg} and Garriga--Vilenkin's~\cite{GarrigaVilenkin}; the addition here is
+the deterministic value $\OL=2\chi\ag$ together with mode-counting scale fixing, which fix the present
+epoch self-consistently and so replace anthropic selection (\S\ref{sec:coincidence}).
+\item ``Spectral invariant $\to$ geometry'' is Weyl/Kac and the spectral action; it also fixes
+the cutoff scale, here via the $D\!\to\!2$ mode count.
+\end{itemize}
+\noindent\textbf{New:} (i) the photon type-A charge as the coefficient of a parameter-free
+curvature--dark-energy ratio $R_E=\ag/\CQ$; (ii) the reduction of every cosmological number to
+$\{\ag,\chi,\omega\}$, with one Euclidean--Lorentzian dictionary as the single physics premise;
+(iii) the parameter-free magnitude proposal via the Euler cube $(2\chi)^3$ and the $D\!\to\!2$ mode
+count; (iv) the auditable tier-by-tier scope.
+
+
+\section{A wider pattern, and a check on the economy}\label{sec:pattern}
+The organising device of this work is a boundary (Theorem~\ref{thm:scale}, Remark~\ref{rem:formsize}):
+scale-invariant spectral data --- the \emph{Form} --- are theorems, while the absolute scale --- the
+\emph{Size} --- is not, and must be fixed by an added input. This boundary is not peculiar to the
+cosmological constant. It reappears in two other problems where a scale must be read off a spectrum, and
+recording this is offered only as a check on the present economy --- emphatically not as a claim on
+those problems.
+
+\emph{(a) The Yang--Mills mass gap.} A classically scale-free gauge theory nevertheless possesses a
+mass gap, i.e.\ an absolute scale. The generating mechanism is the very anomaly used here: the quantum
+trace of the stress tensor (the trace anomaly of \S\ref{sec:prelim}) fails to vanish, which converts a
+dimensionless coupling into a scale (\emph{dimensional transmutation}). The Euclidean spectral data fix
+the Form --- the one-loop $\beta$-function coefficient $b_0$ is the same species of heat-kernel number as
+$\ag$ --- while the \emph{absolute} gap is fixed by a boundary condition on the running coupling, an
+input, exactly as the vacuum scale here rests on an input. The shared structure is genuine; what it is
+not is a solution. The Clay problem asks for a rigorous constructive quantum Yang--Mills theory on
+$\mathbb R^4$ satisfying the Wightman/Osterwalder--Schrader axioms (the conditions a mathematically
+constructed quantum field theory must meet) \emph{together with} a proof of a positive mass
+gap~\cite{JaffeWitten}; that is a problem of mathematical construction (the functional measure, the
+continuum limit), to which the Form/Size observation contributes nothing. This work touches only the
+Form side of Yang--Mills (an anomaly coefficient) and is silent on the construction.
+
+\emph{(b) Hilbert--P\'olya and the spectral action.} The conjecture that the non-trivial zeros of the
+Riemann zeta function are the spectrum of a self-adjoint operator is the same ``spectrum
+$\leftrightarrow$ arithmetic scale'' bridge: rigorous in the geometric Selberg case (Laplace spectrum
+$\leftrightarrow$ closed-geodesic lengths), conjectural for the primes themselves. The most developed
+physical instance is the spectral action of noncommutative geometry~\cite{SpectralAction}, which derives
+the Standard Model, gravity and a cosmological term from the spectrum of a Dirac operator. There too the
+scale is an input (a cutoff scale), and the cosmological term comes out large. The
+strongest available ``geometry from a spectrum'' program thus leaves the scale exactly where this work
+does --- as an added input.
+
+\emph{The economy, restated.} Across these problems the absolute scale is set by an input in every case;
+only the dimensionless, scale-invariant data are theorems. This work claims no exception. Its single
+distinction is the leanness and the testability of its one input: where the spectral action carries a
+free cutoff and several finite-sector parameters and still misses the cosmological term, the dictionary
+here is parameter-free in its consequences and falsifiable ($\Ok$, $w$). That is the entire economy
+claim --- not that the scale is derived, but that the one place where it is assumed is minimal, named,
+and exposed to data. The recurrence of the Form/Size boundary in Yang--Mills and in the spectral
+approach to the Riemann zeros is presented only as evidence that the boundary is structural, and hence
+that minimising the input --- rather than appearing to remove it --- is the honest target.
+
+
+\section{Conclusion}
+A single rational number $\ag=31/180$, from the gauge-fixed Maxwell heat kernel via
+$\zeta_{\Delta_1}(0)-2\zeta_{\Delta_0}(0)=-31/45=-2\chi\ag$, together with $\CQ=4\pi^2\chi=8\pi^2$,
+fixes the parameter-free curvature--dark-energy ratio $R_E=\ag/\CQ$
+(Theorems~\ref{thm:agamma}--\ref{thm:ratio}), and every cosmological number then lives on
+$\{\ag,\chi,\omega\}$. One Euclidean--Lorentzian dictionary --- the carrier
+$\OL=|\zeta_{\rm Maxwell}(0)|=2\chi\ag$ and the bridge $R_E=|\Ok|/\OL$, two facets of one premise
+--- fixes $\OL,\Om,\Ok$; with the $D\!\to\!2$ mode count the magnitude is a parameter-free proposal
+($\Lambda L_{\rm P}^2\approx2.9\times10^{-122}$, $0.7\%$), the scale-invariance theorem showing
+$\ag$ cannot set it alone. The framework is falsifiable --- Euclid ($\Ok$), DESI ($w$), the
+$0.7\%$ gap --- and its strength is scope: a proved Euclidean core, one named dictionary, and a
+parameter-free magnitude proposal that additionally rests on the cosmological three-phase count.
+The magnitude problem is thus addressed as a proposal, not closed as a theorem; absent the
+dictionary, the magnitude reverts to one measured input.
+What the work offers is therefore deliberately narrow: a proved Euclidean theorem, and the reduction of
+the cosmological-constant magnitude to a single, parameter-free, falsifiable assumption that it does not
+pretend to derive --- the same kind of assumption that, in one form or another, every framework reading a
+scale from a spectrum is obliged to make (\S\ref{sec:pattern}). The contribution is to make that one
+assumption as small, as explicit, and as testable as possible.
+
+
+\appendix
+\section{The verification script}\label{sec:pipeline}
+The companion script \texttt{csg\_kp\_pipeline.py} (\texttt{sympy}, \texttt{mpmath}) contains no
+hard-coded result: it \emph{computes} $\ag=31/180$ from three stated ingredients only --- the universal
+Gilkey $b_4$ heat-kernel polynomial (a theorem), the field content (Maxwell vector operator minus two
+Faddeev--Popov ghosts), and the unit four-sphere --- via
+$\zeta_{\rm Maxwell}(0)=\zeta_{\Delta_1}(0)-2\zeta_{\Delta_0}(0)=-31/45$, and derives every further
+Tier-1 quantity ($\CQ=8\pi^2$, the $S^4$ geometry, the quotient \eqref{eq:theratio}, $\OL=2\chi\ag$,
+Theorem~\ref{thm:scale}) symbolically from it. An independent numerical computation of the spectral
+$\zeta(0)$ from the actual $S^4$ Laplace eigenvalues reproduces the same $\ag$ to machine precision,
+so the central number is confirmed by a second, disjoint method rather than assumed. The script then
+\emph{records without certifying} the premise, input, empirical, coincidence and proposal tiers
+(empirical data labelled as measured). The exit code is $0$ iff every Tier-1 identity and the spectral
+cross-check pass.
+
+\section{Gluing consistency (boundary/spectral backbone)}
+The hemisphere computation of $\CQ$ and of the cap determinant can be cross-checked against the
+closed-manifold value by a Burghelea--Friedlander--Kappeler (BFK) gluing formula~\cite{BFK}: cutting $S^4$
+along its equatorial $S^3$ and reassembling the two caps relates the product of the two cap
+determinants, the Dirichlet-to-Neumann operator on the $S^3$ interface, and the closed
+$S^4$ determinant. The consistency requirement is that this reassembly reproduce the closed
+$S^4$ Maxwell value $\zeta_{\rm Maxwell}(0)=-31/45$ used in the main text. This is a consistency
+check on the cap construction rather than an independent derivation; the type-A charge
+$\ag=31/180$ is already fixed by the closed-manifold heat kernel of \S\ref{sec:agamma}.
+
+\section*{Data and code availability}
+The verification script \texttt{csg\_kp\_pipeline.py} accompanies this paper.
+
+\begin{thebibliography}{99}
+\bibitem{Vassilevich} D.~V.~Vassilevich, \emph{Heat kernel expansion: user's manual},
+Phys.\ Rept.\ \textbf{388} (2003) 279, arXiv:hep-th/0306138.
+\bibitem{Duff} M.~J.~Duff, \emph{Twenty years of the Weyl anomaly}, Class.\ Quant.\ Grav.\
+\textbf{11} (1994) 1387, arXiv:hep-th/9308075.
+\bibitem{Branson} T.~P.~Branson, \emph{The functional determinant}, Lecture Notes Series \textbf{4},
+Seoul National University (1993); see also S.~Alexakis, \emph{The decomposition of global conformal
+invariants}, Ann.\ Math.\ Stud.\ \textbf{182} (2012).
+\bibitem{CKN} A.~G.~Cohen, D.~B.~Kaplan, A.~E.~Nelson, \emph{Effective field theory, black holes,
+and the cosmological constant}, Phys.\ Rev.\ Lett.\ \textbf{82} (1999) 4971, arXiv:hep-th/9803132.
+\bibitem{KaloperPadilla} N.~Kaloper, A.~Padilla, \emph{Sequestering the standard model vacuum
+energy}, Phys.\ Rev.\ Lett.\ \textbf{112} (2014) 091304, arXiv:1406.0711.
+\bibitem{Jacobson} T.~Jacobson, \emph{Thermodynamics of spacetime: the Einstein equation of state},
+Phys.\ Rev.\ Lett.\ \textbf{75} (1995) 1260, arXiv:gr-qc/9504004.
+\bibitem{Padmanabhan2012} T.~Padmanabhan, \emph{The physical principle that determines the value of
+the cosmological constant}, arXiv:1210.4174 (2012); the source of $\Lambda L_{\rm P}^2=3\,e^{-24\pi^2\mu}$.
+\bibitem{CosMIn} H.~Padmanabhan, T.~Padmanabhan, \emph{CosMIn: the solution to the cosmological
+constant problem}, Int.\ J.\ Mod.\ Phys.\ D \textbf{22} (2013) 1342001, arXiv:1302.3226.
+\bibitem{CosMIn2017} T.~Padmanabhan, H.~Padmanabhan, \emph{Cosmic information, the cosmological
+constant and the amplitude of primordial perturbations}, Phys.\ Lett.\ B \textbf{773} (2017) 81,
+arXiv:1703.06144.
+\bibitem{SpecDim} T.~Padmanabhan, S.~Chakraborty, D.~Kothawala, \emph{Spacetime with zero point
+length is two-dimensional at the Planck scale}, Gen.\ Rel.\ Grav.\ \textbf{48} (2016) 55,
+arXiv:1507.05669.
+\bibitem{Weinberg} S.~Weinberg, \emph{Anthropic bound on the cosmological constant},
+Phys.\ Rev.\ Lett.\ \textbf{59} (1987) 2607.
+\bibitem{GarrigaVilenkin} J.~Garriga, A.~Vilenkin, \emph{On likely values of the cosmological
+constant}, Phys.\ Rev.\ D \textbf{61} (2000) 023503, arXiv:astro-ph/9908115.
+\bibitem{DESIDR2} DESI Collaboration (M.~Abdul-Karim et al.), \emph{DESI DR2 results II:
+measurements of baryon acoustic oscillations and cosmological constraints},
+Phys.\ Rev.\ D \textbf{112} (2025) 083515, arXiv:2503.14738.
+\bibitem{Euclid} R.~Laureijs et al.\ (Euclid Collaboration), \emph{Euclid definition study report},
+arXiv:1110.3193.
+\bibitem{BFK} D.~Burghelea, L.~Friedlander, T.~Kappeler, \emph{Mayer--Vietoris type formula for
+determinants of elliptic differential operators}, J.\ Funct.\ Anal.\ \textbf{107} (1992) 34.
+\bibitem{JaffeWitten} A.~Jaffe, E.~Witten, \emph{Quantum Yang--Mills theory}, Clay Mathematics
+Institute Millennium Problem description (2000); see also M.~R.~Douglas, \emph{Report on the status of
+the Yang--Mills Millennium Prize problem} (2004).
+\bibitem{SpectralAction} A.~H.~Chamseddine, A.~Connes, \emph{The spectral action principle},
+Commun.\ Math.\ Phys.\ \textbf{186} (1997) 731, arXiv:hep-th/9606001; A.~H.~Chamseddine, A.~Connes,
+M.~Marcolli, \emph{Gravity and the standard model with neutrino mixing}, Adv.\ Theor.\ Math.\ Phys.\
+\textbf{11} (2007) 991.
+\end{thebibliography}
+\end{document}

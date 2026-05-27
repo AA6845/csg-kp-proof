@@ -1,0 +1,866 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\providecommand{\glqq}{\quotedblbase}
+\providecommand{\grqq}{\textquotedblleft}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\geometry{margin=1.8cm}
+\usepackage{setspace}
+\setstretch{1.05}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{theorem}{Satz}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Korollar}
+\theoremstyle{definition}
+\newtheorem{postulate}{Postulat}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Bemerkung}
+\renewcommand{\proofname}{Beweis}
+
+\newcommand{\ag}{a_\gamma}
+\newcommand{\CQ}{C_Q}
+\newcommand{\Ok}{\Omega_K}
+\newcommand{\OL}{\Omega_\Lambda}
+\newcommand{\Om}{\Omega_m}
+\newcommand{\Mpl}{M_{\mathrm{Pl}}}
+\newcommand{\zero}{\zeta(0)}
+\newcommand{\Riem}{\mathrm{Riem}}
+\newcommand{\Ric}{\mathrm{Ric}}
+
+\title{\textbf{Ein parameterfreies Kr\"ummungs--Dunkle-Energie-Verh\"altnis\\
+aus der konformen Photon-Anomalie}\\[2mm]
+\large Kosmologische Anteile und die Vakuumskala auf der Viersph\"are, reduziert auf
+$\{\ag,\chi,\omega\}$ und ruhend auf einem einzigen euklidisch--Lorentzschen W\"orterbuch}
+\author{Lukas R\"ohl}
+\date{26.~Mai 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Auf der euklidischen Viersph\"are berechnet der eichfixierte Maxwell-W\"armekern drei Zahlen:
+die konforme Photon-Anomalie vom Typ~A $\ag=31/180$, die Euler-Zahl $\chi=2$ und --- \"uber die
+Horizont-Zweisph\"are $\omega=4\pi$ --- die $Q$-Kr\"ummungsladung $\CQ=4\pi^2\chi=8\pi^2$. Daraus beweist
+die Arbeit ein parameterfreies Verh\"altnis $R_E:=\ag/\CQ=31/1440\pi^2$, einen Quotienten zweier
+konformer Ladungen ($\zeta_{\rm Maxwell}(0)=\zeta_{\Delta_1}(0)-2\zeta_{\Delta_0}(0)=-31/45=-2\chi\ag$).
+Ein Skaleninvarianz-Lemma fixiert die ordnende Grenze: $\zeta(0)$ bestimmt nur dimensionslose Daten
+(\emph{Form}), niemals eine absolute Skala (\emph{Gr\"o{\ss}e}). Auf der Form-Seite gibt ein einziges
+euklidisch--Lorentzsches W\"orterbuch --- die einzige physikalische Pr\"amisse, in zwei Facetten (die
+integrierte Anomalie ist der Dunkle-Energie-Anteil $\OL=2\chi\ag$; der Ladungsquotient ist
+$R_E=|\Ok|/\OL$) --- $\OL\approx0{,}689$, $|\Ok|=2\chi\ag^2/\CQ\approx1{,}5\times10^{-3}$ (Vorzeichen
+unbestimmt), $w=-1$. Die absolute Skala
+$\Lambda L_{\rm P}^2=(2\chi)^3e^{-3\CQ(6\chi\ag)^{1/4}}\approx2{,}9\times10^{-122}$ wird als Vorschlag
+angeboten: $\ag$ geht mit Hebel $\approx-71$ in den Exponenten ein, und der $\ag$-freie Knoten
+$I_c=\omega=4\pi$ trifft die Daten auf $1{,}5\times10^{-4}$ --- aber die $122$ Gr\"o{\ss}enordnungen sind
+ein importierter holographischer Modenz\"ahler, den eine direkte $S^4$-Determinante ($\zeta'(0)=O(1)$)
+als nicht von der Geometrie selbst erzeugt ausweist. Die Arbeit erhebt keinen Anspruch, die Skala
+herzuleiten: nach dem Lemma kann sie nicht aus skaleninvarianten Daten folgen, und --- wie in jedem
+Rahmen, der eine Skala aus einem Spektrum liest, die Spektralwirkung der nichtkommutativen Geometrie
+eingeschlossen --- ist sie durch einen hinzugef\"ugten Input fixiert; das Ziel ist nur, diesen einen
+Input minimal, parameterfrei und falsifizierbar zu machen. Zwei Vorhersagen sind falsifizierbar:
+$|\Ok|\approx1{,}5\times10^{-3}$ (Vorzeichen unbestimmt, bedingt durch den Kappen-Zweig) und $w=-1$. Ein
+begleitendes Skript berechnet $\ag$ aus dem W\"armekern ohne fest kodierten Wert; jede Aussage ist
+gestuft (hergeleitet, vorausgesetzt, vorgeschlagen oder vorhergesagt) in \S\ref{sec:status}.
+\end{abstract}
+
+\section{Leserf\"uhrung}\label{sec:guide}
+Bei erster Lekt\"ure ist der Gegenstand rein mathematisch: zwei Spektralinvarianten der Viersph\"are ---
+die konforme Anomalie vom Typ~A $\ag$ des Maxwell-Operators und die $Q$-Kr\"ummungsladung $\CQ$ --- und
+ihr Verh\"altnis, alle aus W\"armekerndaten durch S\"atze berechnet. Die Arbeit hat vier Bewegungen:
+\textbf{(I)} die Mathematik --- ein Skaleninvarianz-Lemma und die S\"atze f\"ur $\ag$, die Geometrie und
+das Verh\"altnis $R_E$; \textbf{(II)} die einzige physikalische Pr\"amisse, ein euklidisch--Lorentzsches
+W\"orterbuch, und ihre dimensionslosen Konsequenzen; \textbf{(III)} die absolute Gr\"o{\ss}e als
+Vorschlag und die falsifizierbaren Vorhersagen; \textbf{(IV)} Status, Kontext und ein weiteres Muster.
+Die ordnende Tatsache, zuerst bewiesen (Satz~\ref{thm:scale}), ist eine Grenze: $\zeta(0)$ fixiert nur
+dimensionslose Daten (\emph{Form}); keine absolute Skala (\emph{Gr\"o{\ss}e}) kann ein $\zeta(0)$-Satz
+sein. Ein Leser, der die eine physikalische Pr\"amisse ignoriert, beh\"alt einen in sich geschlossenen
+$S^4$-Satz; keine Physik wird vorausgesetzt, und jeder physikalische Begriff wird \"uber seine
+mathematische Definition eingef\"uhrt. Jeder Schritt ist mit \textbf{D} (hergeleitet, Satz), \textbf{P}
+(Pr\"amisse), \textbf{M} (der Magnitude-Vorschlag) oder \textbf{E} (empirisch) getaggt, strikt getrennt;
+die ganze Kette liest sich auf einer Seite.
+\begin{enumerate}[leftmargin=2.4em,itemsep=1pt]
+\item[\textbf{D}] \emph{Eine Zahl.} Der eichfixierte Maxwell-W\"armekern auf $S^4$ gibt
+$\zeta_{\rm Maxwell}(0)=\zeta_{\Delta_1}(0)-2\zeta_{\Delta_0}(0)=-31/45$, also
+$\ag=-\tfrac14\zeta_{\rm Maxwell}(0)=31/180$ (das Lehrbuch-Photon-$62/360$) (\S\ref{sec:agamma}).
+\item[\textbf{D}] \emph{Die Geometrie.} Dieselben Daten geben $\chi=2$ und $\int_{S^4}E_4=64\pi^2$
+und --- mit der Horizont-Zweisph\"are $\omega:=4\pi$ --- die $Q$-Kr\"ummungsladung
+$\CQ=4\pi^2\chi=\tfrac12\omega^2=8\pi^2$. Jeder Geometriefaktor ist eine Potenz von $\omega$
+($\CQ=2\pi N$, $\int E_4=4\omega^2$, $2\chi=\int E_4/16\pi^2=4$, $N=\omega$); nur $\ag$ tr\"agt
+Feldinhalt (\S\ref{sec:ratio}).
+\item[\textbf{D}] \emph{Das Verh\"altnis (Satz).} $R_E:=\ag/\CQ=31/1440\pi^2\approx2{,}18\times10^{-3}$,
+ein Quotient zweier konformer Ladungen (\S\ref{sec:ratio}).
+\item[\textbf{P}] \emph{Das W\"orterbuch (die einzige Pr\"amisse).} Ein einziges
+No-Boundary-/Emergent-Gravity-W\"orterbuch identifiziert diese konformen Invarianten mit den
+Friedmann-Observablen der heutigen Epoche: die integrierte Anomalie ist der Dunkle-Energie-Anteil,
+$\OL=|\zeta_{\rm Maxwell}(0)|=2\chi\ag$ (Tr\"ager), und der Ladungsquotient ist das
+Kr\"ummungs-zu-Dunkle-Energie-Verh\"altnis, $R_E=|\Ok|/\OL$ (Br\"ucke). Daher
+$\Ok=2\chi\ag^2/\CQ\approx1{,}5\times10^{-3}$, $\OL\approx0{,}689$, $\Om\approx0{,}310$
+(\S\S\ref{sec:ratio},\ref{sec:premise}).
+\item[\textbf{M}] \emph{Die Magnitude (Vorschlag).} $\ag$ ist skalenblind (Satz~\ref{thm:scale});
+die $122$er-Hierarchie ist das $D\!\to\!2$-\textsc{CosMIn}-Exponential, dessen Einheit
+$24\pi^2=3\CQ=6\pi N$ ($N=4\pi$) geometrisch ist, w\"ahrend der Tr\"ager den $O(1)$-Multiplikator
+$\mu=(6\chi\ag)^{1/4}$ fixiert. Die drei kosmischen Phasen w\"urfeln es,
+$\Lambda L_{\rm P}^2=(2\chi)^3e^{-3\CQ(6\chi\ag)^{1/4}}\approx2{,}9\times10^{-122}$, innerhalb
+$0{,}7\%$ --- ein Vorschlag, ruhend auf dem W\"orterbuch plus dem Drei-Phasen-Count (\S\ref{sec:scale}).
+\item[\textbf{E}] \emph{Vorhersagen (falsifizierbar).} $|\Ok|\approx1{,}5\times10^{-3}$ (Vorzeichen
+unbestimmt) und $w=-1$ (\S\ref{sec:predictions}).
+\end{enumerate}
+\noindent Die kosmologische Konstante tr\"agt zwei R\"atsel: die Gr\"o{\ss}e (warum $\sim\!10^{-122}$, der
+Vorschlag \textbf{M}) und die Koinzidenz (warum $\OL\sim\Om$ jetzt, festgelegt durch die
+deterministischen Anteile, \S\ref{sec:scale}). Die einzige irreduzible physikalische Pr\"amisse ist das
+W\"orterbuch \textbf{P}; \S\ref{sec:status} sagt genau, was sich reduziert und was nicht.
+\section{Mathematische Vorbereitungen}\label{sec:prelim}
+
+\subsection{Die kosmologische Arena, geometrisch definiert}
+Ein homogenes, isotropes Universum ist eine Lorentzsche Vierfaltigkeit mit Metrik
+$ds^2=-dt^2+a(t)^2\,d\Sigma_k^2$, wobei $d\Sigma_k^2$ eine maximal symmetrische Dreimetrik
+konstanten Kr\"ummungsvorzeichens $k\in\{-1,0,+1\}$ und $a(t)>0$ der Skalenfaktor ist. Die
+Einsteinschen Feldgleichungen reduzieren sich auf den \emph{Friedmann-Zwang}
+\begin{equation}
+\Big(\frac{\dot a}{a}\Big)^2=\frac{1}{3\Mpl^2}\,\rho-\frac{k}{a^2},
+\qquad H:=\frac{\dot a}{a},
+\label{eq:friedmann}
+\end{equation}
+wobei $\rho$ die Gesamtenergiedichte, $\Mpl$ die (reduzierte) Planck-Masse --- eine feste
+dimensionsbehaftete Konstante in der Rolle einer Kopplung --- und $H$ die Hubble-Rate ist. Division
+durch $H^2$ und Schreiben von $\rho_{\rm crit}:=3\Mpl^2H^2$ ergibt eine Zerlegung der Eins in
+dimensionslose \emph{Dichteanteile}
+\begin{equation}
+1=\Om+\OL+\Ok,\qquad
+\Om:=\frac{\rho_{\rm Materie}}{\rho_{\rm crit}},\ \
+\OL:=\frac{\rho_\Lambda}{\rho_{\rm crit}},\ \
+\Ok:=-\frac{k}{a^2H^2}.
+\label{eq:partition}
+\end{equation}
+Hier ist $\rho_\Lambda$ (\glqq Dunkle Energie\grqq) eine Komponente mit der besonderen Eigenschaft,
+dass ihre Dichte mit wachsendem $a$ nicht verd\"unnt; die Zustandsgleichungszahl
+$w:=p_\Lambda/\rho_\Lambda$ ist $-1$ f\"ur eine echte kosmologische Konstante. \emph{Alles, was
+diese Arbeit \"uber das heutige Universum berechnet, ist eine Aussage \"uber die dimensionslosen
+Zahlen $\Om,\OL,\Ok,w$;} das dimensionsbehaftete $\rho_\Lambda$ tritt nur einmal auf, als der
+einzige Input von \S\ref{sec:scale}.
+
+\subsection{W\"armekerne und spektrale Zetafunktionen}
+Sei $D$ ein nichtnegativer selbstadjungierter elliptischer Operator (ein verallgemeinerter
+Laplace-Operator) auf einer kompakten Riemannschen $d$-Faltigkeit $(M,g)$ mit diskretem Spektrum
+$0\le\lambda_1\le\lambda_2\le\cdots$. Zwei klassische Objekte kodieren seinen spektralen Gehalt.
+Die \emph{W\"armespur}
+\begin{equation}
+\Theta(\tau):=\operatorname{Tr}e^{-\tau D}=\sum_n e^{-\tau\lambda_n}
+\overset{\tau\to0^+}{\sim}\sum_{k\ge0}\tau^{(k-d)/2}\!\int_M b_k(x)\,dV_g
+\label{eq:heat}
+\end{equation}
+besitzt eine asymptotische Entwicklung, deren Koeffizienten $b_k(x)$ --- die
+\emph{Gilkey--Seeley--DeWitt-Koeffizienten} --- universelle Polynome in der Kr\"ummung von $g$ und
+in den Daten von $D$ sind~\cite{Vassilevich}. Die \emph{spektrale Zetafunktion}
+\begin{equation}
+\zeta_D(s):=\sum_{\lambda_n>0}\lambda_n^{-s}=\frac{1}{\Gamma(s)}\int_0^\infty
+\tau^{s-1}\big(\Theta(\tau)-\dim\ker D\big)\,d\tau
+\label{eq:zeta}
+\end{equation}
+konvergiert f\"ur gro{\ss}es $\Re s$ und setzt sich meromorph fort. Der Wert im Ursprung ist endlich
+und in gerader Dimension $d$ durch einen einzigen W\"armekoeffizienten festgelegt,
+\begin{equation}
+\zeta_D(0)=\int_M b_d(x)\,dV_g-\dim\ker D.
+\label{eq:z0}
+\end{equation}
+Die Determinante von $D$ wird per Zeta-Regularisierung definiert, $\log\det D=-\zeta_D'(0)$; die
+Zahl $\zeta_D(0)$ steuert, wie $\det D$ auf eine globale Reskalierung von $g$ reagiert (n\"achster
+Abschnitt). F\"ur $d=4$ ist der relevante Koeffizient $b_4$.
+
+
+\subsection{Das organisierende Lemma: Skaleninvarianz}
+Ein Lemma, durchgehend verwendet, trennt, was die Spektraldaten festlegen k\"onnen und was nicht; es
+steht hier, vor jeder Physik, weil es die ganze Konstruktion bestimmt.
+\begin{theorem}[Skaleninvarianz der Anomalie]\label{thm:scale}
+Sei $D$ ein verallgemeinerter Laplace-Operator auf einer geschlossenen Riemannschen Faltigkeit und
+betrachte die konstante Weyl-Reskalierung $g\mapsto\lambda^2 g$ f\"ur $\lambda>0$. Dann
+transformieren sich die Eigenwerte als $\lambda_n\mapsto\lambda_n/\lambda^2$, die Zetafunktion als
+$\zeta_D(s)\mapsto\lambda^{2s}\zeta_D(s)$, und daher ist $\zeta_D(0)$ invariant. Folglich ist
+$\ag=-\tfrac14\zero$ unter einer globalen Skalen\"anderung invariant.
+\end{theorem}
+\begin{proof}
+Eine konstante Weyl-Reskalierung multipliziert den Laplace-Operator mit $\lambda^{-2}$, sodass jeder
+Eigenwert durch $\lambda^2$ geteilt wird. Dann ist
+$\zeta_D(s)=\sum\lambda_n^{-s}\mapsto\sum(\lambda_n/\lambda^2)^{-s}
+=\lambda^{2s}\sum\lambda_n^{-s}=\lambda^{2s}\zeta_D(s)$. Auswertung bei $s=0$ ergibt den Vorfaktor
+$\lambda^{0}=1$, also $\zeta_D(0)\mapsto\zeta_D(0)$. Da $\ag$ nach Satz~\ref{thm:agamma} ein festes
+Vielfaches eines solchen $\zeta(0)$ ist, ist es ebenfalls invariant.
+\end{proof}
+\begin{remark}[die Form/Gr\"o{\ss}e-Grenze]\label{rem:formsize}
+Satz~\ref{thm:scale} und Korollar~\ref{cor:size} sind die formale Fassung einer einzigen
+ordnenden Grenze. \emph{Form} --- jedes dimensionslose, skaleninvariante Datum
+(Kr\"ummungsverh\"altnisse, die Euler-Zahl, die $(4\pi)^2$-Vielfachen, $R_E$, $\OL$, $\Ok$) ---
+wird von $\zeta(0)$ festgelegt und ist herleitbar. \emph{Gr\"o{\ss}e} --- jede absolute Magnitude
+oder L\"angenskala --- transformiert mit von Null verschiedenem Grad unter Dilatationen und ist
+daher f\"ur $\zeta(0)$ unsichtbar; sie kann \emph{gar nicht} ein $\zeta(0)$-Satz sein. Die
+$122$er-Magnitude ist eine Gr\"o{\ss}e: genau deshalb ben\"otigt sie einen externen skalensetzenden
+Input (die \textsc{CosMIn}-Modenz\"ahlung) und steht unter den Form-Resultaten --- nicht weil die
+Konstruktion unvollst\"andig w\"are, sondern weil Deduktion aus skaleninvarianten Daten nur
+gradnull-Objekte liefert.
+\end{remark}
+\subsection{Die konforme (Spur-)Anomalie}
+Eine Feldtheorie ist \emph{konform}, wenn ihre klassische Wirkung unter Weyl-Reskalierungen
+$g\mapsto e^{2\omega}g$ invariant ist. Die quantenmechanische effektive Wirkung
+$W=\tfrac12\log\det D$ ist es im Allgemeinen \emph{nicht}: ihre Reaktion auf eine infinitesimale
+Weyl-Reskalierung ist die \emph{Spur-} (oder konforme) \emph{Anomalie}. In $d=4$ ist die Anomalie
+nach dem Gilkey-Kalk\"ul~\cite{Duff} eine lokale Kombination der einzigen zwei unabh\"angigen konformen
+Kr\"ummungsinvarianten und eines topologischen Terms:
+\begin{equation}
+\big\langle T^\mu{}_\mu\big\rangle=\frac{1}{(4\pi)^2}\Big(c\,W^2-a\,E_4\Big)+(\text{tot.\ Abl.}),
+\label{eq:anomaly}
+\end{equation}
+wobei $W^2=W_{\mu\nu\rho\sigma}W^{\mu\nu\rho\sigma}$ der quadrierte Weyl-Tensor und
+$E_4=\Riem^2-4\Ric^2+R^2$ die Euler- (Gau{\ss}--Bonnet-)Dichte ist, deren Integral topologisch ist:
+$\int_M E_4\,dV=32\pi^2\chi(M)$. Die zwei rationalen Zahlen $a$ (\glqq Typ-A\grqq) und $c$
+(\glqq Typ-C\grqq) sind vollst\"andig dadurch bestimmt, welche Felder in der Schleife laufen,
+\"uber $b_4$. Die Zahl $a$ ist das einzige hier ben\"otigte Objekt; sie ist eine Eigenschaft des
+Feldes, nicht der Raumzeit.
+
+\section{Die Photonzahl \texorpdfstring{$\ag=31/180$}{a=31/180} (Satz)}\label{sec:agamma}
+
+\subsection{Der vollst\"andige Gilkey-Koeffizient}
+F\"ur einen verallgemeinerten Laplace-Operator $D=-(\nabla^2+E)$, der auf Schnitten eines
+Vektorb\"undels mit B\"undelkr\"ummung $\Omega_{\mu\nu}$ (dem Kommutator kovarianter Ableitungen)
+und Endomorphismus $E$ wirkt, ist der integrierte vierte W\"armekoeffizient, unter Weglassung
+totaler Ableitungen,
+\begin{equation}
+\int_M b_4\,dV=\frac{1}{(4\pi)^2}\,\frac{1}{360}\int_M \operatorname{tr}\Big\{
+60\,R\,E+180\,E^2+30\,\Omega_{\mu\nu}\Omega^{\mu\nu}
++\big(5R^2-2\Ric^2+2\Riem^2\big)\mathbf 1\Big\}\,dV,
+\label{eq:b4full}
+\end{equation}
+wobei $\operatorname{tr}$ und $\mathbf 1$ auf dem B\"undel zu nehmen sind. Die drei
+\glqq Materie\grqq-Terme ($RE$, $E^2$, $\Omega^2$) verschwinden f\"ur einen minimal gekoppelten
+Skalar und tragen die Feldabh\"angigkeit f\"ur Felder h\"oheren Spins. Die Typ-A-Ladung ist, wie in
+\eqref{eq:anomaly}, der Koeffizient von $E_4$ nach Umschreiben des Ergebnisses in der Basis
+$\{E_4,W^2,R^2\}$.
+
+\subsection{Verankerung des Apparats am Skalar}
+Die Rechnung wird am Skalar verankert, wo die Typ-A-Ladung die Lehrbuchgr\"o{\ss}e $a_{\rm
+Skalar}=1/360$ ist. Zwei Skalare sind zu unterscheiden. Der \emph{minimale} Skalar ($E=0$,
+$\Omega=0$) beh\"alt nur die letzte Klammer von \eqref{eq:b4full},
+\begin{equation}
+b_4^{\rm min}=\frac{1}{(4\pi)^2}\,\frac{1}{360}\Big(5R^2-2\Ric^2+2\Riem^2\Big).
+\label{eq:b4scalar}
+\end{equation}
+Der \emph{konform} gekoppelte Skalar tr\"agt $D=-\square+\tfrac16 R$, also den Endomorphismus
+$E=-\tfrac16 R$ (nicht $E=0$); dann ist $60RE+180E^2=-10R^2+5R^2=-5R^2$, und die verbleibende
+Invariante ist $2\Riem^2-2\Ric^2$. Die Typ-A-Ladung ist, nach \eqref{eq:anomaly}, der Koeffizient
+von $E_4$, sobald die Invariante in der Basis $\{E_4,W^2,R^2\}$ ausgedr\"uckt wird. Das L\"osen von
+$\alpha E_4+\beta W^2+\gamma R^2=2\Riem^2-2\Ric^2$ f\"ur den konformen Skalar (und, als Kontrolle,
+$=5R^2-2\Ric^2+2\Riem^2$ f\"ur den minimalen) ergibt in beiden F\"allen denselben
+$E_4$-Koeffizienten:
+\begin{equation}
+(\alpha,\beta,\gamma)_{\rm konf}=(-1,3,0),\qquad (\alpha,\beta,\gamma)_{\rm min}=(-1,3,5),
+\qquad\Longrightarrow\qquad a_{\rm Skalar}=-\frac{\alpha}{360}=\frac{1}{360}.
+\label{eq:ascalar}
+\end{equation}
+Der $R^2$-Koeffizient $\gamma$ unterscheidet sich (der minimale Skalar ist nicht konform, tr\"agt
+also ein zus\"atzliches $R^2$-St\"uck), aber der topologische $E_4$-Anteil --- die Typ-A-Ladung ---
+ist identisch.
+\begin{lemma}\label{lem:scalar}
+Die konforme Typ-A-Ladung eines konform gekoppelten reellen Skalars (mit $E=-R/6$) ist
+$a_{\rm Skalar}=1/360$.
+\end{lemma}
+\noindent Dies wird vom begleitenden Skript symbolisch verifiziert (\S\ref{sec:pipeline}).
+
+\subsection{Vom Skalar zum Photon, ohne importierte ganze Zahl}
+Das Photon ist ein $U(1)$-Eichfeld; der eichfixierte Maxwell-Operator auf der runden $S^4$ ist der
+Hodge--de-Rham-Laplace-Operator auf Einsformen, $\Delta_1$, wobei die Eichredundanz durch zwei
+minimal gekoppelte (Faddeev--Popov-)Skalargeister $\Delta_0$ entfernt wird. Die konforme
+Anomalieladung wird aus dem integrierten W\"armekoeffizienten abgelesen, und die zwei Teile werden
+direkt aus \eqref{eq:b4full} auf der Einheits-$S^4$ (wo $R=12$, also als Endomorphismen
+$\Ric=3\cdot\mathbf 1$, was f\"ur das Einsform-B\"undel $\operatorname{tr}E=-R=-12$,
+$\operatorname{tr}E^2=36$, $\operatorname{tr}\Omega_{\mu\nu}\Omega^{\mu\nu}=-\Riem^2=-24$,
+B\"undeldimension $4$ ergibt; f\"ur den Skalargeist $E=\Omega=0$, Dimension $1$):
+\begin{equation}
+\zeta_{\Delta_1}(0)=\int_{S^4}b_4^{(1)}=-\frac{2}{45},\qquad
+\zeta_{\Delta_0}(0)=\int_{S^4}b_4^{(0)}=\frac{29}{90},
+\label{eq:pieces}
+\end{equation}
+wobei $\zeta(0)$ hier den integrierten $b_4$-Koeffizienten bezeichnet (die lokale konforme
+Anomalie; die separate globale Nullmoden-Z\"ahlung ist nicht Teil der Typ-A-Ladung). Die
+eichfixierte Kombination ist
+\begin{equation}
+\zeta_{\rm Maxwell}(0)=\zeta_{\Delta_1}(0)-2\,\zeta_{\Delta_0}(0)
+=-\frac{2}{45}-2\cdot\frac{29}{90}=-\frac{31}{45},
+\qquad
+\boxed{\;\ag=-\tfrac14\,\zeta_{\rm Maxwell}(0)=\frac{31}{180}\approx0{,}172222\;}
+\label{eq:agamma}
+\end{equation}
+Die nichtkonformen $R^2$-St\"ucke der einzelnen Operatoren heben sich in der eichinvarianten
+Kombination auf (die Maxwell-Theorie ist in vier Dimensionen konform) und lassen das reine
+Typ-A-Ergebnis zur\"uck.
+\begin{theorem}\label{thm:agamma}
+Die konforme Typ-A-Anomalieladung des Photons ist die rationale Zahl $\ag=31/180$, gewonnen aus
+$\zeta_{\rm Maxwell}(0)=\zeta_{\Delta_1}(0)-2\zeta_{\Delta_0}(0)=-31/45=-4\ag$ ohne extern
+importierten Koeffizienten.
+\end{theorem}
+\noindent Der Faktor $4$ zwischen $\zeta_{\rm Maxwell}(0)$ und $\ag$ ist der topologische Vorfaktor
+$\int_{S^4}E_4/(16\pi^2)=4=2\chi(S^4)$ (\S\ref{sec:ratio}); er ist festgelegt, nicht gew\"ahlt. Der
+Wert $\ag=31/180=62/360$ ist die Standard-Photon-Anomalie vom Typ~A~\cite{Duff} (das Lehrbuch-%
+\glqq$62$\grqq{} im Freifeld-Satz $1{:}11{:}62$ f\"ur Skalar:Weyl-Fermion:Vektor, normiert auf
+$a_{\rm Skalar}=1/360$); sie wird hier aus dem W\"armekern reproduziert, nicht importiert.
+\begin{remark}[unabh\"angiger spektraler Quercheck]\label{rem:spectral}
+Gleichung~\eqref{eq:agamma} wird oben aus dem integrierten Gilkey-Koeffizienten gewonnen. Sie wird
+\"uber einen zweiten, unabh\"angigen Weg reproduziert --- direkte Summation der tats\"achlichen
+$S^4$-Eigenwertspektren, aus denen der W\"armekern-Konstantterm per analytischer Fortsetzung extrahiert
+wird. Der transversale Vektor- und der minimal gekoppelte Skalarbeitrag, $\zeta_{\rm transv}(0)=19/30$
+und $\zeta_{\rm min}(0)=-61/90$, summieren zu $\zeta_{\Delta_1}(0)=-2/45$; mit dem Geist
+$\zeta_{\Delta_0}(0)=29/90$ ergibt das $\zeta_{\rm Maxwell}(0)=-31/45$ und $\ag=0{,}17222\ldots$, in
+\"Ubereinstimmung mit dem symbolischen Wert auf acht Stellen. Die beiden Wege --- symbolisch (Gilkey)
+und numerisch (spektral) --- zertifizieren sich gegenseitig.
+\end{remark}
+\section{Der parameterfreie Quotient (Satz)}\label{sec:ratio}
+
+\subsection{Die Viersph\"are und die No-Boundary-Kappe}
+Die euklidische Fortsetzung eines von einer positiven kosmologischen Konstante dominierten
+Universums ist die runde Viersph\"are $S^4$; der Quantenzustand eines solchen Universums
+(No-Boundary-Vorschlag) wird auf einer hemisph\"arischen \emph{Kappe} $D^4\subset S^4$ berechnet,
+die ohne Anfangsrand glatt schlie{\ss}t. F\"ur die Einheits-$S^4$ gilt $R=12$, $\Ric=3g$ und die
+Kr\"ummungsinvarianten
+\begin{equation}
+R^2=144,\qquad \Ric^2=36,\qquad \Riem^2=24,\qquad \mathrm{Vol}=\tfrac{8}{3}\pi^2.
+\end{equation}
+Also $E_4=24$ punktweise und $\int_{S^4}E_4\,dV=24\cdot\tfrac83\pi^2=64\pi^2$, sodass der
+topologische Vorfaktor, der unten erscheint,
+\begin{equation}
+\frac{\int_{S^4}E_4}{16\pi^2}=\frac{64\pi^2}{16\pi^2}=4=2\chi(S^4),\qquad \chi(S^4)=2,
+\end{equation}
+ist --- eine exakte, elementare Kontrolle der Gau{\ss}--Bonnet--Chern-Normierung. Die
+vierdimensionale Ladung, die die Anomalie auf der Kappe normiert, ist das Integral von Bransons
+$Q$-Kr\"ummung, elementar berechnet: auf der Einheits-$S^4$ ist die $Q$-Kr\"ummung
+$Q_4=\tfrac16R^2-\tfrac12\Ric^2=6$, die Rand-Dreisph\"are hat $\mathrm{Vol}(S^3)=2\pi^2$, und das
+polare Integral \"uber die Hemisph\"are ist $\int_0^{\pi/2}\sin^3\theta\,d\theta=\tfrac23$, also
+\begin{equation}
+\CQ=\int_{\rm Kappe}Q_4\,dV=Q_4\cdot\tfrac23\,\mathrm{Vol}(S^3)=6\cdot\tfrac23\cdot2\pi^2=8\pi^2.
+\label{eq:CQ}
+\end{equation}
+Das Vollsph\"aren-Total ist $\int_{S^4}Q_4\,dV=16\pi^2=8\pi^2\chi$ (das vierdimensionale
+Gauss--Bonnet f\"ur die $Q$-Kr\"ummung auf dem konform-flachen $S^4$~\cite{Branson}), sodass auch
+die Hemisph\"arenladung topologisch ist, $\CQ=\tfrac12\!\int_{S^4}Q_4=4\pi^2\chi$. Somit tr\"agt
+$\CQ=4\pi^2\chi=\tfrac12\omega^2=2\pi N$ dieselbe Euler-Zahl $\chi$ wie Vorfaktor und Tr\"ager.
+
+\subsection{Der euklidische Quotient (Satz)}
+Auf der Kappe tr\"agt die regularisierte Ein-Schleifen-Determinante die Anomalie \"uber
+$\zeta_{\rm Maxwell}(0)=-4\ag$, normiert durch die $Q$-Kr\"ummungsladung \eqref{eq:CQ}. Dies
+definiert einen \emph{euklidischen}, dimensionslosen Quotienten
+\begin{equation}
+\boxed{\;R_E:=\frac{\ag}{\CQ}=\frac{\ag}{8\pi^2}=\frac{31}{1440\,\pi^2}\approx2{,}18122\times10^{-3}\;}
+\label{eq:theratio}
+\end{equation}
+\begin{theorem}\label{thm:ratio}
+Der euklidische konforme Anomaliequotient \eqref{eq:theratio} ist parameterfrei, gleich
+$31/1440\pi^2$ exakt, und f\"ur das freie Maxwell-Feld exakt: ohne Wechselwirkungen gibt es keine
+H\"ohere-Schleifen-Vertizes, also \emph{ist} $\zeta_{\rm Maxwell}(0)$ die Anomalie, eine feste,
+schema-unabh\"angige rationale Zahl des W\"armekerns.
+\end{theorem}
+\noindent Die Reichweite ist genau dies: ein euklidisches Verh\"altnis von Anomalie- und
+Kr\"ummungsdaten auf der Kappe. Es in eine Aussage \"uber das beobachtete Universum zu \"uberf\"uhren
+verlangt die Identifikation von $R_E$ mit dem Lorentzschen Friedmann-Verh\"altnis der heutigen
+Epoche --- ein physikalisches Postulat (die obige Exaktheit sch\"utzt nur den euklidischen Quotienten,
+nicht das volle kosmologische Verh\"altnis).
+\begin{remark}[der Horizont-Raumwinkel $\omega=4\pi$ und der topologische Würfel]
+Schreibt man $\omega:=4\pi$ f\"ur den Raumwinkel der Horizont-Zweisph\"are, so ist jeder
+dimensionsbehaftete Geometriefaktor eine Potenz von $\omega$: $\CQ=\tfrac12\omega^2$,
+$\int E_4=4\omega^2$, $A/G|_{\rm Lift}=2\omega^2$, die Modenzahl $N=\omega$, die Skaleneinheit
+$24\pi^2=3\CQ=\tfrac32\omega^2$ und der Vorfaktor $(2\chi)^3=64$. Nur $\ag$ tr\"agt Feldinhalt.
+Zwei Relationen machen die Struktur explizit. Erstens $\CQ=2\pi N$, sodass die geometrische Lesart
+$24\pi^2=3\CQ$ gleich $6\pi N$ mit $N=4\pi$ ist: die $Q$-Ladung ist $2\pi$ mal die Modenzahl, und
+die Skaleneinheit \emph{ist} das Modenpostulat. Zweitens faktorisiert die Magnitude als Würfel,
+$\Lambda L_{\rm P}^2=(2\chi)^3e^{-3\CQ\mu}=\big[\,2\chi\,e^{-\CQ\mu}\,\big]^3$, ein Faktor pro
+kosmologischer Phase --- dass die drei Phasen-Modenzahlen gleich sind (\S\ref{sec:scale}), ist
+genau die Aussage, dass die drei Phasengewichte \"ubereinstimmen. Die Fl\"achen-zu-Volumen-Br\"ucke
+ist der quadrierte Horizontradius $(\Mpl/H)^2$, die einzige Stelle, an der eine Skala eintritt.
+\end{remark}
+
+\section{Das einzige euklidisch--Lorentzsche W\"orterbuch (die einzige Pr\"amisse)}\label{sec:premise}
+Die obige Mathematik ist skaleninvariant und physikfrei. Die euklidischen Invarianten
+$\{\ag,\CQ,R_E\}$ in Aussagen \"uber das beobachtete Universum zu \"uberf\"uhren, verlangt genau eine
+Annahme, hier als ein einziges W\"orterbuch mit zwei untrennbaren Facetten formuliert --- eine
+\emph{Br\"ucke} (der Ladungsquotient ist ein Friedmann-Verh\"altnis) und ein \emph{Tr\"ager} (die
+integrierte Anomalie ist der Dunkle-Energie-Anteil). Pr\"azise gesagt sind dies zwei Identifikationen
+plus eine Normierung: der Faktor $4=2\chi$ vor $\ag$ im Tr\"ager wird \emph{von den Daten gew\"ahlt}
+(die Jacobson-vs-Padmanabhan-Mehrdeutigkeit $A/4G$ vs.\ $A/G$, Bemerkung unten) und erst danach mit der
+Euler-Zahl identifiziert; \glqq eine Pr\"amisse\grqq{} ist Kurzform f\"ur dieses Paket, keine
+Behauptung, die Geometrie erzwinge den Faktor. Alles Physikalische der Arbeit tritt hier ein und
+nirgends sonst.
+
+\begin{postulate}[die Br\"ucke, \glqq A5/P5\grqq]\label{post:bridge}
+Der euklidische konforme Anomaliequotient ist gleich dem Friedmann-Observable der heutigen Epoche,
+\[
+R_E=\frac{|\Ok|}{\OL}\qquad\text{in der heutigen Referenzepoche.}
+\]
+Operativ ist dies der holographische Lift: die lokale semiklassische Anomaliedichte ist
+$\rho_{\rm anom}/\rho_{\rm crit}\sim(\ag/8\pi^2)(H/\Mpl)^2$, heute v\"ollig vernachl\"assigbar; das
+dimensionslose $O(1)$-Verh\"altnis erscheint erst nach Z\"ahlung von $N_{\rm eff}\sim(\Mpl/H)^2$
+Horizont-Freiheitsgraden. Die Skalierung ist erzwungen; der exakte $O(1)$-Tr\"ager wird in
+\S\ref{sec:premise} festgelegt.
+\end{postulate}
+
+Der euklidische Quotient \eqref{eq:theratio} und das Br\"ucken-Postulat~\ref{post:bridge} legen das
+\emph{Verh\"altnis} $|\Ok|/\OL$ fest, nicht aber die einzelnen Anteile. Ihre Normierung verlangt
+eine weitere Aussage, \"uber die ganze Zahl, die die Anomalie multipliziert. Zuerst sei bemerkt,
+dass die Zahl $4\ag$ selbst eine \emph{bewiesene} integrierte $S^4$-Anomalieinvariante ist,
+erreichbar auf zwei konsistenten Wegen,
+\begin{equation}
+\big|\zeta_{\rm Maxwell}(0)\big|=4\ag,\qquad
+\frac{\ag}{16\pi^2}\int_{S^4}E_4=\frac{\ag}{16\pi^2}\,64\pi^2=4\ag=\frac{31}{45},
+\label{eq:fourag}
+\end{equation}
+der zweite unter Verwendung des topologischen Vorfaktors $4=2\chi$. Was \emph{kein} Satz ist, ist
+die physikalische Identifikation dieser Zahl mit dem Dunkle-Energie-Anteil.
+\begin{postulate}[der Tr\"ager; zweite Facette von A5/P5]\label{post:emergent}
+Gravitation ist emergent/thermodynamisch (Sakharov--Jacobson--Padmanabhan), und der
+Dunkle-Energie-Anteil akkumuliert \"uber die Fl\"achen-Freiheitsgradzahl
+$N_{\rm surf}=A/G=4S_{\rm dS}$ des de-Sitter-Horizonts, sodass $\OL=4\ag$. \"Aquivalent ist $\OL$
+gleich der vollen integrierten Maxwell-Anomalie, $\OL=|\zeta_{\rm Maxwell}(0)|=2\chi\,\ag$: der
+Faktor vor $\ag$ ist die Euler-Zahl $2\chi=\int E_4/16\pi^2=4$, bereits in \S\ref{sec:ratio}
+bewiesen, keine separate Konstante.
+\end{postulate}
+Zusammen mit Postulat~\ref{post:bridge} und dem Abschluss $1=\Om+\OL+\Ok$ legt dies fest
+\begin{equation}
+\OL=4\ag=\frac{31}{45}\approx0{,}68889,\qquad
+\Ok=4\ag\cdot\frac{\ag}{8\pi^2}=\frac{\ag^2}{2\pi^2}\approx1{,}5\times10^{-3},\qquad
+\Om=1-\OL-\Ok\approx0{,}30961,
+\label{eq:fractions}
+\end{equation}
+wobei $\Ok$ aus der auf das deterministische $\OL$ angewandten Br\"ucke folgt. Der Materieanteil
+ist eine saubere, parameterfreie \"Ubereinstimmung mit der Beobachtung.
+\begin{remark}[der Tr\"agerfaktor ist die Euler-Zahl $2\chi$]
+Das Gleichgewichtsprinzip legt den Tr\"ager nicht von selbst fest: Jacobsons
+$\delta Q=T\,\delta S$~\cite{Jacobson} z\"ahlt die Entropie $S_{\rm dS}=A/4G$ (ergibt $\OL=\ag$),
+w\"ahrend Padmanabhans \"Aquipartition~\cite{CosMIn} $A/G=4S_{\rm dS}$ z\"ahlt (ergibt $\OL=4\ag$);
+die beiden unterscheiden sich um den Faktor $4$, den die Daten w\"ahlen. Dieser Faktor ist nicht
+frei --- er ist die Euler-Zahl $2\chi=\int E_4/16\pi^2=4$, eine Zahl in drei Rollen: sie normiert
+die Anomalie-Invariante $\zeta_{\rm Maxwell}(0)=-2\chi\,\ag$ (\S\ref{sec:ratio}, bewiesen), sie ist
+der Tr\"ager $\OL=|\zeta_{\rm Maxwell}(0)|=2\chi\,\ag$ (dieser Abschnitt) und der Magnituden-%
+Vorfaktor $(2\chi)^3$ (\S\ref{sec:scale}). Jede dimensionslose Ausgabe ist dann allein aus
+$\{\ag,\chi,\omega\}$ gebaut,
+\[
+\OL=2\chi\,\ag,\qquad \Ok=\frac{2\chi\,\ag^2}{\CQ},\qquad
+\mu=(6\chi\,\ag)^{1/4},\qquad \Lambda L_{\rm P}^2=(2\chi)^3e^{-3\CQ(6\chi\ag)^{1/4}},
+\]
+mit $\chi=2$ und $\omega=4\pi$ als reiner Geometrie ($\CQ=\tfrac12\omega^2$, die eindeutige positive
+Wurzel von $\CQ=\tfrac12\omega^2=2\pi\omega$) und $\ag$ als einziger Feldzahl. Dies ist eine
+Konsolidierung, keine neue Beweiskraft: $\OL=|\zeta_{\rm Maxwell}(0)|$ ist weiterhin die
+A5/P5-Tr\"agerpr\"amisse, nun ohne freien Faktor.
+\end{remark}
+\section{Die absolute Gr\"o{\ss}e (ein parameterfreier Vorschlag)}\label{sec:scale}
+Die Anomalie ist skalenblind, also kann $\ag$ allein die Gr\"o{\ss}e nicht setzen; die Gr\"o{\ss}e
+liefert stattdessen parameterfrei die \textsc{CosMIn}/$D{\to}2$-Modenz\"ahlung, w\"ahrend der
+Tr\"ager den $O(1)$-Multiplikator fixiert. Das Resultat trifft die Beobachtung, ruht aber auf
+Pr\"amissen, und wird als Vorschlag angeboten.
+
+\begin{corollary}[$\ag$ setzt die Gr\"o{\ss}e nicht]\label{cor:size}
+Die Anomalie $\ag$ legt jedes dimensionslose Datum der Kappe fest (Gestalt, Kr\"ummungsverh\"altnisse,
+die $(4\pi)^2$-Vielfachen aus \S\ref{sec:ratio}) und ist nach Satz~\ref{thm:scale} blind f\"ur ihre
+Gesamtgr\"o{\ss}e. Die $122$er-Hierarchie kann daher nicht aus $\ag$ kommen; sie kommt aus dem
+\textsc{CosMIn}-Modenz\"ahlungs-Exponential $e^{-24\pi^2\mu}$, dessen Einheit $24\pi^2=6\pi N$ mit
+$N=4\pi$ die $D\!\to\!2$-Horizontgeometrie ist (parameterfrei). Was $\ag$ \"uber den Tr\"ager
+beisteuert, ist nur der $O(1)$-Multiplikator $\mu$; zwischen diesem Korollar und dem parameterfreien
+Wert unten besteht kein Widerspruch.
+\end{corollary}
+
+Hebt man die Anomalie zu einer semiklassischen Quelle (Starobinsky-Typ), liegen die
+de-Sitter-Fixpunkte bei $H\sim\Mpl$ und $H=0$, nie beim beobachteten $H_0$, was das Korollar
+best\"atigt: die Gr\"o{\ss}e ist kein Fixpunkt der Anomalie-Dynamik. Sie wird stattdessen durch
+holographische Modenz\"ahlung gesetzt, wie das Folgende pr\"azisiert.
+
+\begin{remark}[die Ein-Schleifen-Skala, der CosMIn-Anker und der parameterfreie Wert]
+Ein einzelnes anomalieinduziertes $S^4$-Gewicht $\ln Z(x)=\pi x^2-4\ag\ln x$ extremiert bei
+$\Lambda L_{\rm P}^2=3\pi/2\ag\approx27$: der Planck-Skala. Das ist das nackte Ein-Phasen-Problem,
+nicht der Mechanismus. Der Mechanismus ist \textsc{CosMIn}~\cite{Padmanabhan2012,CosMIn,CosMIn2017}: die Zahl der
+Moden, die über die drei kosmischen Phasen den Hubble-Radius kreuzen, ist ein festes $N$, was
+$\Lambda L_{\rm P}^2=(\text{Vorfaktor})\,e^{-24\pi^2\mu}$ mit $\mu=O(1)$ liefert. Drei Tatsachen
+fixieren es. (i)~Die Informationseinheit ist $N=4\pi$, weil die quantenkorrigierte spektrale
+Dimension an der Planck-Skala zu $D=2$ fließt, sodass das relevante Objekt die Einheits-Zweisph\"are
+der Fl\"ache $4\pi$ ist~\cite{CosMIn2017,SpecDim}; das ist das $\omega$ des Frameworks. (ii)~Die
+Skaleneinheit $24\pi^2=3\CQ=6\pi N$ ist dann das geometrisch gelesene Modenpostulat; auf dieser
+Einheit ist $\ag$ nur das feldabh\"angige $O(10^{-3})$-Residuum ($N=4\pi[1+O(10^{-3})]$, die
+Residuumsskala $4\ag/\CQ\approx9\times10^{-3}$). (iii)~Den $O(1)$-Multiplikator liefert der Tr\"ager,
+$\mu=(3\OL)^{1/4}=(6\chi\ag)^{1/4}\approx1{,}199$; hier wirkt $\ag$ \emph{stark}, denn $\mu=1$ verfehlte
+den beobachteten Wert um $21$ Gr\"o{\ss}enordnungen. Mit dem Euler-Vorfaktor $(2\chi)^3$ ist das
+Resultat parameterfrei,
+\begin{equation}
+\Lambda L_{\rm P}^2=(2\chi)^3\,e^{-3\CQ(6\chi\ag)^{1/4}}=64\,e^{-24\pi^2(31/15)^{1/4}}
+\approx2{,}9\times10^{-122},
+\label{eq:inputfree}
+\end{equation}
+allein aus $\ag=31/180$ und $\chi=2$, innerhalb $0{,}7\%$ des beobachteten Werts. \emph{Status:}
+\eqref{eq:inputfree} ist ein Vorschlag, keine eindeutige Herleitung. Die Skaleneinheit und $N=4\pi$
+sind geometrisch; der Vorfaktor $(2\chi)^3$ und die Identifikation der $O(1)$-Zahl von \textsc{CosMIn}
+mit dem Tr\"ager $\mu=(6\chi\ag)^{1/4}$ ruhen auf der Tr\"agerpr\"amisse und einer einzigen
+\textsc{CosMIn}-Bedingung. (\textsc{CosMIn}s nomineller Vorfaktor ist die Friedmann-$3$; der
+Drei-Phasen-W\"urfel $(2\chi)^3=64$ weicht um $\ln(64/3)/24\pi^2\approx0{,}013$ in $\mu$ ab, klar
+innerhalb des $O(1)$-Bandes.) Zwei Rollen von $\ag$ koexistieren damit ohne Spannung: ein
+$10^{-3}$-Residuum auf der Skaleneinheit, aber der bestimmende $O(1)$-Multiplikator des Werts \"uber
+den Tr\"ager. Der Falsifikator ist die $0{,}7\%$-Wertl\"ucke samt dem $I_c$-Residuum; ohne den
+Tr\"ager-/\textsc{CosMIn}-Schritt f\"allt die Gr\"o{\ss}e auf einen gemessenen Input zur\"uck.
+\end{remark}
+
+\begin{proposition}[die de-Sitter-Determinante liefert die Gr\"o{\ss}e nicht]\label{prop:det}
+Der naheliegende Weg, den \textsc{CosMIn}-Input zu \emph{entfernen} --- die Einschleifen-Determinante
+($\zeta'(0)$, die de-Sitter-``Instanton-Entropie'') direkt auf $S^4$ zu berechnen --- ist durch
+explizite Rechnung geschlossen, und zwar negativ. F\"ur den konformen Skalar gibt die Spektral-Zeta
+$\zeta(0)=-1/90$ (reproduziert die bekannte Skalar-Anomalie und validiert damit die Methode) und
+$\zeta'(0)\approx-0{,}0446$, sodass die Determinante als $\tfrac12\zeta'(0)\approx-0{,}022$ in $\ln Z$
+eingeht, ein $O(1)$-Faktor $e^{-\frac12\zeta'(0)}\approx1{,}02$. Das anomalie-induzierte Gewicht
+$\ln Z(x)=\pi x^2-4\ag\ln x$ hat seinen einzigen station\"aren Punkt bei
+$\Lambda L_{\rm P}^2=3\pi/2\ag\approx27$ (Planck-Skala; ein Minimum von $\ln Z$ mit Runaway zu
+$\Lambda\to0$), und das Fl\"achengesetz $S_{\rm dS}=3\pi/\Lambda L_{\rm P}^2$ ist zirkul\"ar (es gibt
+die Entropie \emph{in Termen von} $\Lambda$). Der Magnitude-Exponent braucht $3\CQ\mu\approx284$; die
+$S^4$-Determinante liefert $\approx0{,}022$, kleiner um $\sim10^4$. Die $122$ Ordnungen k\"onnen daher
+nicht aus der $S^4$-Funktionaldeterminante stammen: Korollar~\ref{cor:size} ist \emph{durch Rechnung}
+best\"atigt, und das exponentielle Suppressionsgesetz bleibt ein importierter (holographischer) Input,
+kein Determinanten-Output.
+\end{proposition}
+
+\subsection{Die St\"arke des Vorschlags}
+\begin{proposition}[Hebel]\label{prop:leverage}
+Da $\mu=(6\chi\ag)^{1/4}$ im Exponenten steht, ist die Magnitude extrem empfindlich gegen\"uber $\ag$:
+\[
+\frac{d\ln(\Lambda L_{\rm P}^2)}{d\ln\ag}=-3\CQ\cdot\frac{\mu}{4}=-6\pi^2\mu\approx-71 .
+\]
+Ein Fehler von $1{,}5\%$ in $\ag$ verschiebt $\Lambda L_{\rm P}^2$ um einen Faktor $\approx3$;
+$\mu=1$ (Weglassen des Tr\"ager-Dressings) verfehlt um $\sim21$ Gr\"o{\ss}enordnungen. Dass der exakte
+W\"armekern-Wert $\ag=31/180$ auf $0{,}7\%$ trifft, ist daher ein enges Ziel, kein $O(1)$-Beinahe-Treffer.
+\end{proposition}
+
+\begin{proposition}[Zwei-Punkt-Konsistenz von $\ag$]\label{prop:twopoint}
+Die eine Zahl $\ag$ geht in zwei kosmologische Observable in zwei verschiedenen Funktionalformen ein,
+und ihre R\"uckrechnung aus jeder ist mit dem W\"armekern-Wert konsistent. Mit den beobachteten
+$\OL=0{,}6847$ und $\Lambda L_{\rm P}^2=2{,}888\times10^{-122}$,
+\[
+\underbrace{\ag=\tfrac14\OL=0{,}17117}_{\text{linear (Tr\"ager)}},\qquad
+\underbrace{\ag=\tfrac{1}{6\chi}\Big[\!-\tfrac{1}{3\CQ}\ln\tfrac{\Lambda L_{\rm P}^2}{(2\chi)^3}\Big]^{4}=0{,}17224}_{\text{exponentiell (Magnitude)}},\qquad
+\underbrace{\ag=\tfrac{31}{180}=0{,}17222}_{\text{Satz}} .
+\]
+Die Spannweite ist $0{,}6\%$. Dies ist ein Konsistenz-Check, keine zwei unabh\"angigen Herleitungen:
+der \glqq exponentielle\grqq{} Wert ist die algebraische Inversion der Magnitude-Formel, seine
+\"Ubereinstimmung mit dem W\"armekern-Wert ist also durch den Hebel von Prop.~\ref{prop:leverage}
+erzwungen, und der \glqq lineare\grqq{} Wert ist das $\OL$-Residuum (\S\ref{sub:triang}).
+\end{proposition}
+
+\begin{proposition}[die $I_c=4\pi$-Triangulation, $\ag$-frei]\label{prop:Ic}
+Die \textsc{CosMIn}-Informationseinheit $I_c$ ist in diesem Rahmen der Horizont-Raumwinkel $\omega=4\pi$
+(die eindeutige positive Wurzel von $\CQ=\tfrac12\omega^2=2\pi\omega$). Geometrisch $I_c=4\pi=12{,}5664$;
+der aus den Daten \"uber die \textsc{CosMIn}-Relationen gewonnene Wert ist $12{,}5645$, ein Residuum von
+$-1{,}5\times10^{-4}$. Dieser Knoten tr\"agt keinen Feldgehalt (rein $\{\chi,\omega\}$): wo \textsc{CosMIn}
+$I_c=4\pi$ \emph{postuliert}, \emph{leitet} der Rahmen es als $\omega$ her. Geometrie trifft Daten auf
+dem $10^{-4}$-Niveau; dieses Residuum ist jedoch die $0{,}7\%$-Magnitude-L\"ucke, komprimiert durch den
+gro{\ss}en Exponenten (\S\ref{sub:triang}), kein davon unabh\"angiger Pr\"azisionstest. Der robuste
+Gehalt ist qualitativ: die postulierte Informationseinheit ist hier eine hergeleitete geometrische
+Gr\"o{\ss}e.
+\end{proposition}
+\noindent In Energiedichteform liefert derselbe Vorschlag
+$\rho_\Lambda L_{\rm P}^4=\Lambda L_{\rm P}^2/8\pi=1{,}16\times10^{-123}$, innerhalb $1{,}5\%$ des
+beobachteten $1{,}14\times10^{-123}$.
+
+\begin{proposition}[die Residuen sind messlimitiert]\label{prop:meas}
+Die abgeleiteten Werte des Rahmens sind exakte rationale/transzendente Zahlen; jedes Residuum gegen die
+Daten ist kleiner als die aktuelle Messunsicherheit, die von der Hubble-Spannung dominiert wird. Da
+$\Lambda\propto H_0^2\OL$, gibt allein die Spanne $H_0=67{,}4$--$73{,}0$ dem beobachteten
+$\Lambda L_{\rm P}^2$ ein $\pm17\%$-Band, und $\OL=0{,}6847\pm0{,}0073$ steuert $\pm1{,}1\%$ bei. Das
+Magnitude-Residuum $+0{,}7\%$, das $\OL$-Residuum $+0{,}61\%$ ($+0{,}57\sigma$) und die Zwei-Punkt-Spanne
+$0{,}6\%$ liegen alle weit darunter, mit dem exakten Satz-Wert von $\ag$ in der Mitte der
+Zwei-Punkt-Klammer. Die Abweichungen sind damit messkonsistent, kein Rahmen-Fehler; die Best\"atigung
+erwartet ein engeres $H_0$ und Euclid/DESI.
+\end{proposition}
+
+\subsection{Was der Magnitude-Vorschlag belegt und was nicht}\label{sub:triang}
+Die Grenze ist es wert, einmal in beide Richtungen klar gesagt zu werden, und die Originalit\"at der
+Magnitude ist begrenzter, als eine erste Lekt\"ure nahelegt. \emph{F\"ur} den Vorschlag: eine
+parameterfreie Formel, die auf $0{,}7\%$ trifft ($\rho_\Lambda$ auf $1{,}5\%$), wobei $\ag$ mit Hebel
+$-71$ in den Exponenten eingeht (Prop.~\ref{prop:leverage}), der Treffer also ein enges Ziel ist; die
+Informationseinheit $I_c=\omega=4\pi$ wird als Horizont-Raumwinkel \emph{hergeleitet}, wo \textsc{CosMIn}
+$N\approx4\pi$ blo{\ss} postuliert (Prop.~\ref{prop:Ic}); die Residuen sind messlimitiert
+(Prop.~\ref{prop:meas}). \emph{Dagegen}: das exponentielle Suppressionsgesetz ist importiert, und die
+direkte $S^4$-Determinante best\"atigt, dass die Geometrie es nicht erzeugt (Prop.~\ref{prop:det}). Vor
+allem --- und die Arbeit sagt dies unumwunden --- ist der Exponent $24\pi^2$ \emph{nicht} eine eigene
+Gr\"o{\ss}e der Konstruktion: er ist \textsc{CosMIn}s publizierter Wert,
+$\Lambda L_{\rm P}^2=3\,e^{-24\pi^2\mu}$~\cite{Padmanabhan2012,CosMIn,CosMIn2017}. Was diese Arbeit beitr\"agt, ist
+dreifach und geometrisch: die \emph{Umdeutung} $24\pi^2=3\CQ=6\pi N$ (der Exponent gelesen als
+$Q$-Kr\"ummungsladung \"uber drei Phasen), der Euler-Vorfaktor $(2\chi)^3=64$ anstelle von
+\textsc{CosMIn}s $3$, und der parameterfreie Multiplikator $\mu=(6\chi\ag)^{1/4}$, wo \textsc{CosMIn}
+$\mu$ als freie $O(1)$-Zahl l\"asst. Die beiden $\ag$-Konsistenz-Checks sind entsprechend \emph{keine}
+unabh\"angigen Herleitungen: der \glqq exponentielle\grqq{} Wert von $\ag$ ist die algebraische Inversion
+der Magnitude-Formel, und das $I_c$-Residuum ist dieselbe $0{,}7\%$-L\"ucke, komprimiert durch den
+gro{\ss}en Exponenten, kein separater Pr\"azisionstest. Der ehrliche Status ist somit st\"arker als
+\glqq Koinzidenz\grqq{} und schw\"acher als \glqq Satz\grqq: ein parameterfreier \emph{Vorschlag}, der
+auf \textsc{CosMIn}s Exponential aufbaut und zu dem der Rahmen die geometrische Lesart, den Vorfaktor und
+den Wert von $\mu$ beitr\"agt. Das importierte Suppressionsgesetz ist die tragende Annahme;
+\S\ref{sec:status} stuft sie ein.
+
+\subsection{Das Koinzidenzproblem (durch Selbstkonsistenz gel\"ost)}\label{sec:coincidence}
+Das Koinzidenzproblem --- warum Materie und Dunkle Energie \emph{jetzt} vergleichbar sind, obwohl
+sie unterschiedlich mit $a$ skalieren --- ist logisch unabh\"angig vom Gr\"o{\ss}enproblem und wird
+in diesem Rahmen festgelegt statt selektiert. Zwei Pr\"amissen schlie{\ss}en die Schleife. Der
+Tr\"ager macht den Dunkle-Energie-Anteil deterministisch, $\OL=4\ag\approx0{,}69$ (festes
+Verh\"altnis $\OL/\Om\approx2{,}23$), sodass die Koinzidenz \glqq$\OL\sim\Om$ jetzt\grqq{} schlicht
+eine Umformulierung von $4\ag$ ist, keine Feinabstimmung. Unabh\"angig davon legt die
+Moden-Z\"ahlung die absolute Skala $\Lambda L_{\rm P}^2\propto e^{-24\pi^2\mu}$ fest
+(\S\ref{sec:scale}). Mit festem $\Lambda$ und festem $\OL$ ist die heutige Hubble-Rate dann
+\emph{bestimmt}, nicht separat gemessen,
+\begin{equation}
+H_0=\sqrt{\frac{\Lambda}{3\,\OL}}=\sqrt{\frac{\Lambda}{12\ag}},
+\end{equation}
+und ebenso der gesamte dimensionslose heutige Zustand. Mit $\OL(a)=\OL/(\OL+\Om a^{-3})$ wechselt
+der Verz\"ogerungsparameter das Vorzeichen bei $\OL=\tfrac13$,
+\begin{equation}
+z_{\rm eq}=(\OL/\Om)^{1/3}-1\approx0{,}31,\qquad z_{\rm acc}=(2\OL/\Om)^{1/3}-1\approx0{,}64,
+\end{equation}
+und \glqq jetzt\grqq{} ist die eindeutige Epoche $H=H_0$ auf dem Weg zum de-Sitter-Attraktor. Keine
+Beobachterselektion wird bem\"uht: die Epoche ist durch den deterministischen Wert plus den
+einzigen Skalen-Input festgelegt (der gemessen bleibt --- dies ist keine L\"osung des
+Gr\"o{\ss}enproblems; siehe \S\ref{sec:status}). Die Geometriefaktoren sind Potenzen des einen
+Raumwinkels $\omega=4\pi$ (\S\ref{sec:ratio}), und die Skaleneinheit ist das geometrisch gelesene
+Modenpostulat: $24\pi^2=3\CQ=6\pi N$ mit $N=\omega$, der $D{\to}2$-Zweisph\"are
+(\S\ref{sec:scale}). Festgelegt ist damit die Struktur des Exponenten, nicht der absolute Wert.
+
+\section{Falsifizierbare Vorhersagen}\label{sec:predictions}
+Gegeben Br\"ucke und Tr\"ager macht die Konstruktion zwei scharfe, dimensionslose Vorhersagen:
+\begin{equation}
+|\Ok|=\frac{\ag^2}{2\pi^2}\approx1{,}503\times10^{-3},\qquad w=-1.
+\end{equation}
+Die \emph{Gr\"o{\ss}e} von $\Ok$ auf dem $10^{-3}$-Niveau ist die sauberste eindeutige Signatur. Ihr
+\emph{Vorzeichen} (offenes Universum, $\Ok>0$) ist \emph{bedingt durch den Kappen-Zweig}: die
+euklidische Sattelbedingung $\ag\cos^4\delta\theta=\sin\delta\theta$ hat die positive Wurzel
+$\delta\theta_*\approx0{,}16391$, aber die Abbildung dieses Zweiges auf das Lorentzsche Vorzeichen
+von $\Ok$ ist Teil der A5/P5-Identifikation, kein Satz. Die Kr\"ummungsvorhersage ist das Ziel des
+Euclid-Surveys~\cite{Euclid} (DR1--DR3); sie liegt innerhalb $\sim\!1\sigma$ der sch\"arfsten
+aktuellen Schranke ($\Ok=0{,}0007\pm0{,}0019$ aus \emph{Planck}-Lensing$+$BAO), und mehrere
+Sp\"atzeit-Analysen favorisieren das offene Vorzeichen mild, w\"ahrend \emph{Planck} allein
+(geschlossen) gegenl\"aufig zieht. Die Vorhersage $w=-1$ folgt aus der Deutung der
+Dunkle-Energie-Komponente als echte kosmologische Konstante; sie ist \emph{nicht} dynamisch aus
+$\ag$ allein hergeleitet. Sie ist der sch\"arfste lebende Test: DESI DR2~\cite{DESIDR2} bevorzugt
+ein evolvierendes $w$ mit $-1$-Kreuzung (die \glqq Quintom-B\grqq-Richtung) auf dem
+$3$--$4\sigma$-Niveau, was die statische Lesart falsifizieren w\"urde, falls es sich verfestigt. Die
+Phantom-Kreuzung ist f\"ur ein Einzelskalar verboten, f\"ur eine Vier-Ableitungs-Quelle aber
+erlaubt; die Photon-Anomalie ist von dieser Klasse, also ist das datenbevorzugte $w(z)$ prinzipiell
+erreichbar --- eine offene Derivation, kein Widerspruch. Eine gesonderte Anmerkung: die Wahl des
+\emph{Photons} als relevantes Feld ist eine Infrarot-/Effektive-Feldtheorie-Auswahl (der masselose
+Eichsektor dominiert die sp\"ate konforme Dynamik), durch Ersch\"opfung begr\"undet --- kein
+mathematischer Eindeutigkeitssatz \"uber alle UV-Vervollst\"andigungen.
+
+\section{Status und unabh\"angige Verifikation}\label{sec:status}
+Eine flache Liste \glqq bewiesener\grqq{} Zeilen w\"urde f\"alschlich viele unabh\"angige St\"utzen
+suggerieren. Die ehrliche Struktur ist ein Baum: drei theorematische Kerne (A--C), die integrierte
+Invariante (D), und dann --- erst auf der A5/P5-Ebene (E) beginnend --- die bedingte Kosmologie (F)
+und der Input (G).
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Block & Inhalt & Status \\
+\midrule
+A & W\"armekern: Skalarkontrolle ($E{=}{-}R/6$), Maxwell $\Delta_1{-}2\Delta_0$, $\ag{=}31/180$ & bewiesen \\
+B & $S^4$-Geometrie: $\int E_4{=}64\pi^2$, $4{=}2\chi$, $\CQ{=}4\pi^2\chi{=}8\pi^2$ & bewiesen \\
+C & euklidischer Anomaliequotient $R_E=\ag/\CQ=31/1440\pi^2$ & bewiesen (nur euklidisch) \\
+D & integrierte Invariante $|\zeta_{\rm Maxwell}(0)|=2\chi\,\ag=4\ag$ ($2\chi=\int E_4/16\pi^2$) & bewiesen (als Invariante) \\
+\midrule
+E1 & Hintergrund: lokale Anomalie $\rho_{\rm anom}\sim H^4$; holographischer Lift $N_{\rm eff}\propto(\Mpl/H)^2$ & Standard / argumentiert \\
+\textbf{Dict} & \textbf{ein W\"orterbuch}: Tr\"ager $\OL{=}|\zeta_{\rm Maxwell}(0)|{=}2\chi\ag$ \emph{und} Br\"ucke $R_E{=}|\Ok|/\OL$ & A5/P5-Pr\"amisse \\
+E5 & \textsc{CosMIn}-Magnitudenmechanismus $\Lambda L_{\rm P}^2{=}(2\chi)^3e^{-3\CQ\mu}$; $N{=}4\pi$ ($D{\to}2$) & verankert; Wert ein Vorschlag \\
+\midrule
+F & $\OL,\Ok,\Om,w$ & bedingte Vorhersagen \\
+G & absolute Gr\"o{\ss}e $\Lambda L_{\rm P}^2=(2\chi)^3e^{-3\CQ(6\chi\ag)^{1/4}}$ & parameterfreier Vorschlag ($0{,}7\%$) \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{equation*}
+\boxed{\;\begin{aligned}
+&\text{Bewiesen: }\ \ag,\ \CQ,\ R_E,\ |\zeta_{\rm Maxwell}(0)|=2\chi\ag.\\
+&\text{Ein W\"orterbuch (A5/P5): }\ \OL=|\zeta_{\rm Maxwell}(0)|,\ \ R_E=|\Ok|/\OL.\\
+&\text{Vorschlag: die Magnitude.}
+\end{aligned}\;}
+\end{equation*}
+\noindent Der Euler-Faktor $2\chi=4$ verbindet drei Zeilen: die Anomalie-Invariante
+$\zeta_{\rm Maxwell}(0)=-2\chi\ag$ (D), den Tr\"ager $\OL=2\chi\ag$ (Dict) und den Vorfaktor
+$(2\chi)^3$ (E5); siehe \S\ref{sec:premise}.
+\noindent In einer Zeile: \emph{die Mathematik beweist den euklidischen Anomaliequotienten; die
+Kosmologie beginnt beim W\"orterbuch; die Gr\"o{\ss}e ist ein parameterfreier Vorschlag darauf.}
+Dies ist zugleich das
+Selbst-Falsifikations-Urteil: ein Leser, der das Problem der kosmologischen Konstante nicht kennt,
+kann mit nur dem Skript die Zeilen A--D ohne Physik und ohne versteckte Inputs neu herleiten, aber
+das W\"orterbuch, E5, F oder G nicht als S\"atze best\"atigen --- was genau die Behauptung ist. Jede
+Zeile l\"asst sich so unabh\"angig gegen ihren angegebenen Status pr\"ufen.
+\begin{remark}[was sich reduziert und was nicht]
+Jede geometrische Gr\"o{\ss}e oben ist ein Satz: $\ag$, $\chi$, $\CQ=4\pi^2\chi=\tfrac12\omega^2$, der
+Euler-Faktor $2\chi$, die Invariante $|\zeta_{\rm Maxwell}(0)|=2\chi\ag$ (\"aquivalent die integrierte
+Spuranomalie $\int_{S^4}\langle T^\mu{}_\mu\rangle=-(\ag/16\pi^2)\!\int E_4=-2\chi\ag$) und das
+Verh\"altnis $R_E=\ag/\CQ$. \emph{Nicht} innerhalb der Geometrie herleitbar ist das W\"orterbuch, das
+diese euklidischen Invarianten mit der Lorentzschen Kosmologie identifiziert (Tr\"ager $\OL=2\chi\ag$,
+Br\"ucke $R_E=|\Ok|/\OL$); die Magnitude braucht zus\"atzlich den kosmologischen Drei-Phasen-Count. Nach
+dem Skaleninvarianz-Lemma (Satz~\ref{thm:scale}) kann die absolute Skala \"uberhaupt kein
+$\zeta(0)$-Satz sein, also ist ihr Ruhen auf einem Input strukturell, keine ungef\"ullte L\"ucke. Netto:
+die Geometrie ist geschlossen; ein W\"orterbuch und ein Epochen-Count bleiben irreduzibel.
+\end{remark}
+\section{Kontext und was neu ist}\label{sec:context}
+Jede Zutat hat einen etablierten Stammbaum; das Neue ist ihre Kombination und die scharfe
+Reichweite.
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+\item Der euklidische Quotient ist exakt, weil das Maxwell-Feld frei ist --- keine Wechselwirkungen, also
+keine H\"ohere-Schleifen-Korrekturen; der Typ-A-Koeffizient ist eine feste rationale Zahl des
+W\"armekerns~\cite{Vassilevich}.
+\item Der infrarote (Horizont-)Ursprung der Vakuumskala ist der holographische
+Vorschlag~\cite{CKN} (siehe auch den Sequestering-Ansatz~\cite{KaloperPadilla}); der Beitrag hier
+ist Satz~\ref{thm:scale}, der zeigt, dass $\ag$ die Skala nicht selbst setzen kann, und die
+\textsc{CosMIn}/$D{\to}2$-Identifikation, die sie parameterfrei liefert.
+\item Die Pr\"amissen leben innerhalb der emergenten Gravitation; die Tr\"ager-Ambiguit\"at ist der
+Jacobson-vs-Padmanabhan-Faktor vier (\S\ref{sec:premise}), hier als Euler-$2\chi$ gelesen.
+\item Die Gr\"o{\ss}en-/Koinzidenz-Trennung ist Weinbergs~\cite{Weinberg} und
+Garriga--Vilenkins~\cite{GarrigaVilenkin}; der Beitrag hier ist der deterministische Wert
+$\OL=2\chi\ag$ zusammen mit Moden-Z\"ahlungs-Skalenfixierung, die die heutige Epoche
+selbstkonsistent festlegen und so die anthropische Selektion ersetzen (\S\ref{sec:coincidence}).
+\item \glqq Spektrale Invariante $\to$ Geometrie\grqq{} ist Weyl/Kac und die spektrale Wirkung; sie
+fixiert zugleich die Cutoff-Skala, hier \"uber die $D\!\to\!2$-Modenz\"ahlung.
+\end{itemize}
+\noindent\textbf{Neu:} (i) die Photon-Typ-A-Ladung als Koeffizient eines parameterfreien
+Kr\"ummungs--Dunkle-Energie-Verh\"altnisses $R_E=\ag/\CQ$; (ii) die Reduktion jeder kosmologischen
+Zahl auf $\{\ag,\chi,\omega\}$, mit einem euklidisch--Lorentzschen W\"orterbuch als der einzigen
+physikalischen Pr\"amisse; (iii) der parameterfreie Magnituden-Vorschlag \"uber den Euler-W\"urfel
+$(2\chi)^3$ und die $D\!\to\!2$-Modenz\"ahlung; (iv) die auditierbare schichtweise Reichweite.
+
+\section{Ein weiteres Muster und ein Test der \"Okonomie}\label{sec:pattern}
+Das organisierende Mittel dieser Arbeit ist eine Grenze (Satz~\ref{thm:scale}, Bemerkung~\ref{rem:formsize}):
+skaleninvariante Spektraldaten --- die \emph{Form} --- sind S\"atze, w\"ahrend die absolute Skala --- die
+\emph{Gr\"o{\ss}e} --- es nicht ist und durch einen hinzugef\"ugten Input fixiert werden muss. Diese Grenze
+ist der kosmologischen Konstante nicht eigent\"umlich. Sie taucht in zwei weiteren Problemen wieder auf, in
+denen eine Skala aus einem Spektrum abzulesen ist, und dies festzuhalten wird nur als Test der vorliegenden
+\"Okonomie angeboten --- ausdr\"ucklich nicht als Anspruch auf jene Probleme.
+
+\emph{(a) Die Yang--Mills-Massenl\"ucke.} Eine klassisch skalenfreie Eichtheorie besitzt dennoch eine
+Massenl\"ucke, d.h.\ eine absolute Skala. Der erzeugende Mechanismus ist genau die hier verwendete Anomalie:
+die Quantenspur des Spannungstensors (die Spuranomalie aus \S\ref{sec:prelim}) verschwindet nicht, was eine
+dimensionslose Kopplung in eine Skala verwandelt (\emph{dimensionale Transmutation}). Die euklidischen
+Spektraldaten fixieren die Form --- der Ein-Schleifen-$\beta$-Funktions-Koeffizient $b_0$ ist dieselbe Art
+W\"armekern-Zahl wie $\ag$ --- w\"ahrend die \emph{absolute} L\"ucke durch eine Randbedingung an die
+laufende Kopplung fixiert wird, ein Input, genau wie hier die Vakuumskala auf einem Input ruht. Die geteilte
+Struktur ist echt; was sie nicht ist, ist eine L\"osung. Das Clay-Problem verlangt eine rigorose konstruktive
+Quanten-Yang--Mills-Theorie auf $\mathbb R^4$, die die Wightman-/Osterwalder--Schrader-Axiome erf\"ullt (die
+Bedingungen, die eine mathematisch konstruierte Quantenfeldtheorie erf\"ullen muss), \emph{zusammen mit}
+einem Beweis einer positiven Massenl\"ucke~\cite{JaffeWitten}; das ist ein Problem der mathematischen
+Konstruktion (das Funktionalma{\ss}, der Kontinuumslimes), zu dem die Form/Gr\"o{\ss}e-Beobachtung nichts
+beitr\"agt. Diese Arbeit ber\"uhrt nur die Form-Seite von Yang--Mills (einen Anomalie-Koeffizienten) und
+schweigt zur Konstruktion.
+
+\emph{(b) Hilbert--P\'olya und die spektrale Wirkung.} Die Vermutung, dass die nicht-trivialen Nullstellen
+der Riemannschen Zetafunktion das Spektrum eines selbstadjungierten Operators sind, ist dieselbe Br\"ucke
+\glqq Spektrum $\leftrightarrow$ arithmetische Skala\grqq: rigoros im geometrischen Selberg-Fall
+(Laplace-Spektrum $\leftrightarrow$ L\"angen geschlossener Geod\"aten), vermutungsweise f\"ur die Primzahlen
+selbst. Die am weitesten entwickelte physikalische Instanz ist die spektrale Wirkung der nichtkommutativen
+Geometrie~\cite{SpectralAction}, die das Standardmodell, die Gravitation und einen kosmologischen Term aus
+dem Spektrum eines Dirac-Operators herleitet. Auch dort ist die Skala ein Input (eine Cutoff-Skala), und der
+kosmologische Term f\"allt gro{\ss} aus. Das st\"arkste verf\"ugbare Programm \glqq Geometrie aus einem
+Spektrum\grqq{} l\"asst die Skala also genau dort, wo diese Arbeit es tut --- als hinzugef\"ugten Input.
+
+\emph{Die \"Okonomie, neu formuliert.} \"Uber diese Probleme hinweg wird die absolute Skala in jedem Fall
+durch einen Input gesetzt; nur die dimensionslosen, skaleninvarianten Daten sind S\"atze. Diese Arbeit
+beansprucht keine Ausnahme. Ihre einzige Auszeichnung ist die Schlankheit und Testbarkeit ihres einen
+Inputs: wo die spektrale Wirkung einen freien Cutoff und mehrere Parameter des endlichen Sektors tr\"agt und
+den kosmologischen Term dennoch verfehlt, ist das W\"orterbuch hier in seinen Konsequenzen parameterfrei und
+falsifizierbar ($\Ok$, $w$). Das ist der gesamte \"Okonomie-Anspruch --- nicht, dass die Skala hergeleitet
+sei, sondern dass die eine Stelle, an der sie angenommen wird, minimal, benannt und den Daten ausgesetzt
+ist. Das Wiederauftreten der Form/Gr\"o{\ss}e-Grenze in Yang--Mills und im spektralen Zugang zu den
+Riemann-Nullstellen wird nur als Beleg daf\"ur pr\"asentiert, dass die Grenze strukturell ist und dass daher
+die Minimierung des Inputs --- statt ihn scheinbar zu entfernen --- das ehrliche Ziel ist.
+
+\section{Schluss}
+Eine einzige rationale Zahl $\ag=31/180$, aus dem eichfixierten Maxwell-W\"armekern \"uber
+$\zeta_{\Delta_1}(0)-2\zeta_{\Delta_0}(0)=-31/45=-2\chi\ag$, zusammen mit $\CQ=4\pi^2\chi=8\pi^2$, fixiert
+das parameterfreie Kr\"ummungs--Dunkle-Energie-Verh\"altnis $R_E=\ag/\CQ$
+(S\"atze~\ref{thm:agamma}--\ref{thm:ratio}), und jede kosmologische Zahl lebt dann auf
+$\{\ag,\chi,\omega\}$. Ein euklidisch--Lorentzsches W\"orterbuch --- der Tr\"ager
+$\OL=|\zeta_{\rm Maxwell}(0)|=2\chi\ag$ und die Br\"ucke $R_E=|\Ok|/\OL$, zwei Facetten einer Pr\"amisse ---
+fixiert $\OL,\Om,\Ok$; mit dem $D\!\to\!2$-Modencount ist die Magnitude ein parameterfreier Vorschlag
+($\Lambda L_{\rm P}^2\approx2{,}9\times10^{-122}$, $0{,}7\%$), wobei der Skaleninvarianz-Satz zeigt, dass
+$\ag$ sie nicht allein setzen kann. Der Rahmen ist falsifizierbar --- Euclid ($\Ok$), DESI ($w$), die
+$0{,}7\%$-L\"ucke --- und seine St\"arke ist die Reichweite: ein bewiesener euklidischer Kern, ein benanntes
+W\"orterbuch und ein parameterfreier Magnitude-Vorschlag, der zus\"atzlich auf dem kosmologischen
+Drei-Phasen-Count ruht. Das Gr\"o{\ss}enproblem ist damit als Vorschlag adressiert, nicht als Satz
+geschlossen; ohne das W\"orterbuch f\"allt die Magnitude auf einen gemessenen Input zur\"uck.
+Was die Arbeit bietet, ist daher bewusst eng: ein bewiesener euklidischer Satz und die Reduktion der
+Magnitude der kosmologischen Konstante auf eine einzige, parameterfreie, falsifizierbare Annahme, die sie
+nicht herzuleiten vorgibt --- dieselbe Art Annahme, die in der einen oder anderen Form jeder Rahmen, der
+eine Skala aus einem Spektrum liest, zu treffen gezwungen ist (\S\ref{sec:pattern}). Der Beitrag besteht
+darin, diese eine Annahme so klein, so explizit und so testbar wie m\"oglich zu machen.
+
+\appendix
+\section{Das Verifikationsskript}\label{sec:pipeline}
+Das Begleitskript \texttt{csg\_kp\_pipeline.py} (\texttt{sympy}, \texttt{numpy}) leitet jede
+Tier-1-Gr\"o{\ss}e symbolisch aus den Kr\"ummungsdaten der Viersph\"are her --- $a_{\rm
+Skalar}=1/360$ (konform $E=-R/6$), $\ag=31/180$ aus
+$\zeta_{\Delta_1}(0)-2\zeta_{\Delta_0}(0)=-31/45$, $\CQ=8\pi^2$ aus dem Hemisph\"aren-$Q$-Integral,
+die $S^4$-Geometrie, den Quotienten \eqref{eq:theratio} und Satz~\ref{thm:scale} --- und
+\emph{protokolliert ohne zu zertifizieren} die Tier-Schichten Pr\"amisse, Input, empirisch,
+Koinzidenz und Ein-Parameter (empirische Daten als gemessen markiert). Der Exit-Code ist $0$ genau
+dann, wenn jede Tier-1-Pr\"ufung besteht.
+
+\section{Verklebungskonsistenz (Rand-/spektrales R\"uckgrat)}
+Die Hemisph\"arenberechnung von $\CQ$ und der Kappen-Determinante kann gegen den Wert der
+geschlossenen Faltigkeit per Burghelea--Friedlander--Kappeler-(BFK-)Verklebungsformel~\cite{BFK}
+gegengepr\"uft werden: das Schneiden der $S^4$ entlang ihrer \"Aquatorial-$S^3$ und das
+Wiederzusammensetzen der zwei Kappen verbindet das Produkt der zwei Kappen-Determinanten, den
+Dirichlet-zu-Neumann-Operator auf der $S^3$-Grenzfl\"ache und die geschlossene
+$S^4$-Determinante. Die Konsistenzforderung ist, dass dieses Wiederzusammensetzen den geschlossenen
+$S^4$-Maxwell-Wert $\zeta_{\rm Maxwell}(0)=-31/45$ des Haupttexts reproduziert. Dies ist eine
+Konsistenzpr\"ufung der Kappenkonstruktion, nicht als unabh\"angige Herleitung; die
+Typ-A-Ladung $\ag=31/180$ ist bereits durch den W\"armekern der geschlossenen Faltigkeit aus
+\S\ref{sec:agamma} festgelegt.
+
+\section*{Daten- und Code-Verf\"ugbarkeit}
+Das Verifikationsskript \texttt{csg\_kp\_pipeline.py} begleitet diese Arbeit.
+
+\begin{thebibliography}{99}
+\bibitem{Vassilevich} D.~V.~Vassilevich, \emph{Heat kernel expansion: user's manual},
+Phys.\ Rept.\ \textbf{388} (2003) 279, arXiv:hep-th/0306138.
+\bibitem{Duff} M.~J.~Duff, \emph{Twenty years of the Weyl anomaly}, Class.\ Quant.\ Grav.\
+\textbf{11} (1994) 1387, arXiv:hep-th/9308075.
+\bibitem{Branson} T.~P.~Branson, \emph{The functional determinant}, Lecture Notes Series \textbf{4},
+Seoul National University (1993); siehe auch S.~Alexakis, \emph{The decomposition of global conformal
+invariants}, Ann.\ Math.\ Stud.\ \textbf{182} (2012).
+\bibitem{CKN} A.~G.~Cohen, D.~B.~Kaplan, A.~E.~Nelson, \emph{Effective field theory, black holes,
+and the cosmological constant}, Phys.\ Rev.\ Lett.\ \textbf{82} (1999) 4971, arXiv:hep-th/9803132.
+\bibitem{KaloperPadilla} N.~Kaloper, A.~Padilla, \emph{Sequestering the standard model vacuum
+energy}, Phys.\ Rev.\ Lett.\ \textbf{112} (2014) 091304, arXiv:1406.0711.
+\bibitem{Jacobson} T.~Jacobson, \emph{Thermodynamics of spacetime: the Einstein equation of state},
+Phys.\ Rev.\ Lett.\ \textbf{75} (1995) 1260, arXiv:gr-qc/9504004.
+\bibitem{Padmanabhan2012} T.~Padmanabhan, \emph{The physical principle that determines the value of
+the cosmological constant}, arXiv:1210.4174 (2012); Quelle von $\Lambda L_{\rm P}^2=3\,e^{-24\pi^2\mu}$.
+\bibitem{CosMIn} H.~Padmanabhan, T.~Padmanabhan, \emph{CosMIn: the solution to the cosmological
+constant problem}, Int.\ J.\ Mod.\ Phys.\ D \textbf{22} (2013) 1342001, arXiv:1302.3226.
+\bibitem{CosMIn2017} T.~Padmanabhan, H.~Padmanabhan, \emph{Cosmic information, the cosmological
+constant and the amplitude of primordial perturbations}, Phys.\ Lett.\ B \textbf{773} (2017) 81,
+arXiv:1703.06144.
+\bibitem{SpecDim} T.~Padmanabhan, S.~Chakraborty, D.~Kothawala, \emph{Spacetime with zero point
+length is two-dimensional at the Planck scale}, Gen.\ Rel.\ Grav.\ \textbf{48} (2016) 55,
+arXiv:1507.05669.
+\bibitem{Weinberg} S.~Weinberg, \emph{Anthropic bound on the cosmological constant},
+Phys.\ Rev.\ Lett.\ \textbf{59} (1987) 2607.
+\bibitem{GarrigaVilenkin} J.~Garriga, A.~Vilenkin, \emph{On likely values of the cosmological
+constant}, Phys.\ Rev.\ D \textbf{61} (2000) 023503, arXiv:astro-ph/9908115.
+\bibitem{DESIDR2} DESI Collaboration (M.~Abdul-Karim et al.), \emph{DESI DR2 results II:
+measurements of baryon acoustic oscillations and cosmological constraints},
+Phys.\ Rev.\ D \textbf{112} (2025) 083515, arXiv:2503.14738.
+\bibitem{Euclid} R.~Laureijs et al.\ (Euclid Collaboration), \emph{Euclid definition study report},
+arXiv:1110.3193.
+\bibitem{BFK} D.~Burghelea, L.~Friedlander, T.~Kappeler, \emph{Mayer--Vietoris type formula for
+determinants of elliptic differential operators}, J.\ Funct.\ Anal.\ \textbf{107} (1992) 34.
+\bibitem{JaffeWitten} A.~Jaffe, E.~Witten, \emph{Quantum Yang--Mills theory}, Clay Mathematics
+Institute Millennium Problem description (2000); see also M.~R.~Douglas, \emph{Report on the status of
+the Yang--Mills Millennium Prize problem} (2004).
+\bibitem{SpectralAction} A.~H.~Chamseddine, A.~Connes, \emph{The spectral action principle},
+Commun.\ Math.\ Phys.\ \textbf{186} (1997) 731, arXiv:hep-th/9606001; A.~H.~Chamseddine, A.~Connes,
+M.~Marcolli, \emph{Gravity and the standard model with neutrino mixing}, Adv.\ Theor.\ Math.\ Phys.\
+\textbf{11} (2007) 991.
+\end{thebibliography}
+\end{document}
